@@ -4,6 +4,15 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.5.1] - 2026-12-14
+
+### Added
+
+- Plugin icon: the selected **对话气泡四式** artwork (variant C) replaces the old
+  `assets/icon.svg`. `package.json` now declares a top-level `icon` pointing at
+  `./assets/icon.svg`, and the `./icon` export makes the same file reachable by
+  package specifier.
+
 ## [0.5.0] - 2026-12-14
 
 ### Added
