@@ -88,20 +88,80 @@ The board also has a dedicated conversation view tab that folds the session's la
 
 ## Install
 
-Not on npm yet — install straight from the repository:
+**Requirements** — DeepSeek Harness on the `0.3.x` line (declared in `engines.dsh` as `>=0.3.0-rc.1 <0.4.0`), Node.js 20 or newer.
+
+Three routine install paths, most routine first:
+
+### 1. DSH Desktop — Plugins page
+
+1. Open **Plugins** in the sidebar.
+2. Choose **Install** (or **Add plugin**) and paste the spec:
+
+   ```text
+   github:Roshenn/dsh-presentation-modes#v0.1.3
+   ```
+
+3. Confirm **Presentation modes** is enabled in the bundle list; installation enables it by default.
+4. Send a new message — the Host half adds the mode list on the next assembly.
+
+### 2. `dsh` command line
 
 ```sh
-dsh plugin --profile web add github:Roshenn/dsh-presentation-modes
+dsh plugin --profile <profile> add github:Roshenn/dsh-presentation-modes#v0.1.3
 ```
 
-Or clone and install by path:
+`<profile>` is the profile you actually run: `web` for `dsh web`, or `desktop` when you use the `dsh` command bundled with the Desktop app. An npm-installed `dsh` cannot manage the `desktop` profile.
+
+### 3. dsh.market
+
+The plugin is submitted for listing. Once it is indexed, search for **Presentation modes** in the market panel and install it there; until then use path 1 or 2.
+
+### Update
+
+Reinstall with the newer tag. A tag-pinned spec gets no in-app **Update** button, because Plugin Manager only updates a Git bundle pinned to a full 40-character commit:
 
 ```sh
-git clone git@github.com:Roshenn/dsh-presentation-modes.git
-dsh plugin --profile web add /path/to/dsh-presentation-modes
+dsh plugin --profile <profile> add github:Roshenn/dsh-presentation-modes#v0.1.4
 ```
 
-Then restart or reload the host and enable **Presentation Modes** under Plugins.
+If you want the in-app **Update** button, install a full commit instead of a tag:
+
+```text
+github:Roshenn/dsh-presentation-modes#<40-character commit SHA>
+```
+
+Each GitHub release names the full SHA of its tag.
+
+### Development install
+
+```sh
+git clone https://github.com/Roshenn/dsh-presentation-modes.git
+dsh plugin --profile <profile> add /absolute/path/to/dsh-presentation-modes
+```
+
+A path install is linked, not copied: edits reload on the next profile recomposition, and it never updates from the registry or Git.
+
+### Uninstall
+
+```sh
+dsh plugin --profile <profile> remove dsh-presentation-modes
+```
+
+Or choose Remove in the **Plugins** page.
+
+## Versioning
+
+Releases follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html) with `v`-prefixed Git tags (`v0.1.3`).
+
+| Change | Bump | Example |
+| --- | --- | --- |
+| Renderer, fence syntax or mode behavior | MINOR | `0.1.3` → `0.2.0` |
+| Fix, docs, metadata | PATCH | `0.1.2` → `0.1.3` |
+| Incompatible DSH API or fence syntax | MAJOR | `0.2.0` → `1.0.0` |
+
+One release is one commit on `main` that bumps `package.json` and adds a `CHANGELOG.md` entry, plus a matching `vX.Y.Z` tag. The GitHub release for that tag names the full commit SHA. An install spec pins a version, so a user upgrades only by changing the tag in that spec.
+
+DSH compatibility is declared in `package.json` → `engines.dsh` and enforced by DSH at install time. The current range is `>=0.3.0-rc.1 <0.4.0-0 || >=0.3.1-rc.1 <0.4.0-0`: every `0.3.x` release and the `0.3.0` / `0.3.1` prerelease lines are accepted, and `0.4.0` and later are refused until a release widens the range. npm semver matches a prerelease only against a comparator with the same `major.minor.patch`, so each new `0.3.x` prerelease line needs its own `>=0.3.x-rc.1` term.
 
 ## Toggles
 
@@ -130,7 +190,7 @@ Client half lib/client.js  → fence → component, config page, board view
 
 ## Requirements
 
-- DeepSeek Harness `0.3.0-rc.1` or newer
+- DeepSeek Harness on the `0.3.x` line (`>=0.3.0-rc.1 <0.4.0`, declared in `engines.dsh`)
 - Node.js 20 or newer
 
 ## License

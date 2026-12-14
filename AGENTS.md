@@ -34,5 +34,8 @@
 
 ## 4. 发布
 
-- 版本号与 CHANGELOG 一起提；推 `main` 后如需 GitHub Release，附预构建 tarball（可选）。
+- 版本语义：新增或改变形态 / fence 语法 / 渲染行为 → MINOR；修 bug、文档、元数据 → PATCH；DSH API 或 fence 语法不兼容 → MAJOR。
+- 一次发布 = 一个 commit（`package.json` 版本 + `CHANGELOG.md` 条目）+ 同名 `vX.Y.Z` tag + GitHub Release。Release 正文写该 tag 的完整 40 位 commit SHA，供需要应用内 Update 的用户钉 commit。
+- 两份 README 的安装示例用 tag（`#vX.Y.Z`），发版时同步改；`docs/` 与 README 里的兼容范围必须与 `engines.dsh` 一致。
+- `engines.dsh`：DSH 每开一条新的 `0.3.x` 预发行线，补一个 `>=0.3.x-rc.1 <0.4.0-0` 子句——npm semver 的预发行匹配按 `major.minor.patch` 精确比对，少一项那版就装不上。
 - 仓库需保留 `dsh-plugin` topic，市场索引依赖它。

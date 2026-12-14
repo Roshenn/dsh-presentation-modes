@@ -4,6 +4,20 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.3] - 2026-12-14
+
+### Changed
+
+- Document every supported install path — Plugins page, `dsh plugin add`, dsh.market,
+  and a linked path install — plus the tag-pinned update and uninstall commands.
+- Tighten `engines.dsh` from the open `>=0.3.0-rc.1` to
+  `>=0.3.0-rc.1 <0.4.0-0 || >=0.3.1-rc.1 <0.4.0-0`, so a future `0.4` release is
+  refused instead of loading against a breaking API.
+
+### Added
+
+- A versioning section (SemVer, release tags, DSH compatibility range) in both READMEs.
+
 ## [0.1.2] - 2026-12-14
 
 ### Fixed

@@ -1,6 +1,6 @@
 {
   "name": "dsh-presentation-modes",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "DeepSeek Harness (dsh) plugin: four in-chat presentation modes — comparison matrix, flow diagram, checklist and board — chosen by the model, toggled per mode, and rendered as components instead of plain text.",
   "license": "MIT",
   "author": "Roshenn",
@@ -45,7 +45,7 @@
   ],
   "engines": {
     "node": ">=20",
-    "dsh": ">=0.3.0-rc.1"
+    "dsh": ">=0.3.0-rc.1 <0.4.0-0 || >=0.3.1-rc.1 <0.4.0-0"
   },
   "dsh": {
     "manifestVersion": 1,

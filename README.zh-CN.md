@@ -88,20 +88,80 @@ title: 上线前检查
 
 ## 安装
 
-暂未发布到 npm，直接从仓库安装：
+**环境要求** —— DeepSeek Harness `0.3.x`（`engines.dsh` 声明为 `>=0.3.0-rc.1 <0.4.0`），Node.js 20 或更新。
+
+三种常规安装方式，按推荐顺序：
+
+### 1. DSH 桌面端 ——「插件」页
+
+1. 打开侧边栏 **插件** 页。
+2. 点 **安装**（或 **添加插件**），粘贴安装 spec：
+
+   ```text
+   github:Roshenn/dsh-presentation-modes#v0.1.3
+   ```
+
+3. 在插件列表里确认 **Presentation Modes** 已启用（安装后默认启用）。
+4. 发一条新消息，Host 半会在下一次装配时注入形态列表。
+
+### 2. `dsh` 命令行
 
 ```sh
-dsh plugin --profile web add github:Roshenn/dsh-presentation-modes
+dsh plugin --profile <profile> add github:Roshenn/dsh-presentation-modes#v0.1.3
 ```
 
-或克隆后按路径安装：
+`<profile>` 是你实际运行的 profile：`dsh web` 用 `web`；用桌面端自带的 `dsh` 命令时用 `desktop`。npm 安装的 `dsh` 不能管理 `desktop` profile。
+
+### 3. dsh.market
+
+插件已提交收录。上架后在市场面板搜 **Presentation modes** 直接安装；上架前走方式 1 或 2。
+
+### 更新
+
+换成新 tag 重装即可。tag spec 不会出现应用内 **Update** 按钮，因为 Plugin Manager 只对钉到完整 40 位 commit 的 Git 包提供更新：
 
 ```sh
-git clone git@github.com:Roshenn/dsh-presentation-modes.git
-dsh plugin --profile web add /path/to/dsh-presentation-modes
+dsh plugin --profile <profile> add github:Roshenn/dsh-presentation-modes#v0.1.4
 ```
 
-然后重启或重载宿主，在「插件」页启用 **Presentation Modes**。
+想用应用内 **Update** 按钮，就改装完整 commit：
+
+```text
+github:Roshenn/dsh-presentation-modes#<40 位 commit SHA>
+```
+
+每个 GitHub Release 正文里都写了对应 tag 的完整 SHA。
+
+### 开发安装
+
+```sh
+git clone https://github.com/Roshenn/dsh-presentation-modes.git
+dsh plugin --profile <profile> add /绝对路径/dsh-presentation-modes
+```
+
+路径安装是链接而非拷贝：改代码后下一次 profile 重组即生效；它不会从 registry 或 Git 更新。
+
+### 卸载
+
+```sh
+dsh plugin --profile <profile> remove dsh-presentation-modes
+```
+
+或在「插件」页点 Remove。
+
+## 版本与兼容
+
+版本遵循[语义化版本](https://semver.org/lang/zh-CN/)，Git tag 带 `v` 前缀（`v0.1.3`）。
+
+| 改动 | 升位 | 示例 |
+| --- | --- | --- |
+| 新增或改变形态、fence 语法、渲染行为 | MINOR | `0.1.3` → `0.2.0` |
+| 修复、文档、元数据 | PATCH | `0.1.2` → `0.1.3` |
+| DSH API 或 fence 语法不兼容 | MAJOR | `0.2.0` → `1.0.0` |
+
+每次发布 = `main` 上一个 commit（同一次改 `package.json` 版本与 `CHANGELOG.md`）+ 同版本 `vX.Y.Z` tag，tag 对应的 GitHub Release 写完整 commit SHA。安装 spec 钉的是版本，用户只有改 spec 里的 tag 才会升级。
+
+DSH 兼容性写在 `package.json` 的 `engines.dsh`，安装时由 DSH 强制校验。当前范围 `>=0.3.0-rc.1 <0.4.0-0 || >=0.3.1-rc.1 <0.4.0-0`：`0.3.x` 正式版全部接受，`0.3.0` 与 `0.3.1` 两条预发行线接受，`0.4.0` 及以后拒绝，直到某个版本放宽。npm semver 的预发行匹配按 `major.minor.patch` 精确比对，所以 DSH 每开一条新的 `0.3.x` 预发行线，就要补一个 `>=0.3.x-rc.1` 子句。
 
 ## 开关
 
@@ -130,7 +190,7 @@ Client 半 lib/client.js  → fence → 组件、配置页、看板视图
 
 ## 环境要求
 
-- DeepSeek Harness `0.3.0-rc.1` 或更新
+- DeepSeek Harness `0.3.x`（`>=0.3.0-rc.1 <0.4.0`，`engines.dsh` 声明）
 - Node.js 20 或更新
 
 ## 许可
