@@ -70,6 +70,13 @@ AGENTS.md「多元表达」  判据：什么形状 → 什么形态、组合与�
 - 动效档位存在客户端 localStorage（`presentation-modes.motion.v1`，`off` / `once` / `auto`），不入 Host 状态文件；fence 后缀优先级更高。
 - `prefers-reduced-motion: reduce` 直接画终态；卡片离开视口时停止累计时间；循环时标题栏给暂停按钮（WCAG 2.2.2）。
 
+## 导出（PNG / GIF）
+
+- 两条路径都先 `inlineSvgForExport()`：把每个元素的 computed `fill` / `stroke`、以及 `<text>` 的字体族与字号写成属性。序列化后的 SVG 与页面 CSS 脱钩，`var(--dsw-*)` 不会解析。
+- **复制**：`drawSvgToCtx()` 画到 2 倍 canvas → `toBlob('image/png')` → `navigator.clipboard.write([ClipboardItem])`；失败则 `downloadBlob()`。
+- **动图**：把 SVG 克隆进离屏容器，逐帧 `applyFlowFrame(t)` → 序列化 → 画进同一张 canvas → `getImageData`，最后 `gifEncode()`。
+- `gifEncode()` 自带中位切分调色板 + LZW，无依赖；编码器在源码里用 `@flow-gif-encoder` 标记包起来，测试脚本按标记抽取后单独喂合成帧验证。
+
 ## 已知边界
 
 - 注入块不含判据；AGENTS 不含语法。

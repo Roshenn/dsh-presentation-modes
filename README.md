@@ -68,6 +68,11 @@ else stays layered left-to-right. A node may carry a marker — `网关(入口)`
 caption under the name, and reserved words such as 入口 / 失败 / 完成 / 异步 also set the
 box tone.
 
+Two buttons in the card header export it: **复制** rasterises the settled diagram to a 2x
+PNG on the clipboard (falls back to downloading `flow.png`), and **动图** records one loop
+and downloads it as a `flow.gif`. The clipboard only accepts static PNG, which is why the
+animated version is a download.
+
 ### Checklist
 
 ````text

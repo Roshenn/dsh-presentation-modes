@@ -4,6 +4,23 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.4.0] - 2026-12-14
+
+### Added
+
+- **复制** on the flow card: rasterises the diagram to PNG (2x, theme background) and
+  writes it to the clipboard, so it pastes straight into an article or another chat. When
+  the clipboard is unavailable or denied it downloads `flow.png` instead.
+- **动图** on the flow card: records one loop of the draw-in plus packet cycle off-screen
+  and downloads it as a looping `flow.gif` (8–10 fps, median-cut palette, no dependency).
+
+### Notes
+
+- No browser accepts an animated image through `navigator.clipboard.write`, so the
+  animated result is a download rather than a paste. The copy button is the settled frame.
+- Both paths inline the computed colours and fonts first; a serialized SVG is detached
+  from the page CSS and its `--dsw-*` tokens would render as black-on-white.
+
 ## [0.3.0] - 2026-12-14
 
 ### Added
