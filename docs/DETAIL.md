@@ -18,7 +18,7 @@ AGENTS.md「多元表达」  判据：什么形状 → 什么形态、组合与�
 | 形态 | 载体 | 默认 |
 | --- | --- | --- |
 | 对比矩阵 | fence `matrix` | 开 |
-| 流程图 | fence `flow` | 开 |
+| 流程图 | fence `flow`（draw-in + 沿边光点） | 开 |
 | 看板 | fence `labboard` + `conversation.view` | 开 |
 | 清单 | fence `checklist` | 开 |
 
@@ -34,14 +34,14 @@ AGENTS.md「多元表达」  判据：什么形状 → 什么形态、组合与�
 ```
 可用表达形态（插件实时开关；不在列表 = 已关闭，走其回退）：
 - 对比矩阵：```matrix 里写 `dims: A | B | C` …；关闭时用 markdown 四块表
-- 流程图：```flow 里写 `A -> B | 标签` …；关闭时用有序列表
+- 流程图：```flow 里写 `A -> B | 标签` …，可加 `loop` / `once` / `static`；关闭时用有序列表
 …
 ```
 
 ## fence 语法速查
 
 - `matrix`：`dims: A | B | C` + `候选: 值 | 值 | 值` + 可选 `verdict:` / `reverse:`；dims 2–5、候选 2–5、格子数须相等，否则回退代码块。
-- `flow`：`A -> B | 标签`，`-->` 虚线，`&`/`,`/`+`/`、` 一对多。
+- `flow`：`A -> B | 标签`，`-->` 虚线，`&`/`,`/`+`/`、` 一对多；首行可加 `loop`/`once`/`static` 控制动效。
 - `checklist`：`title:` + `# 分组` + `- [x]/[~]/[!]/[-]/[ ] 条目`。
 - `labboard`：`# 列名` + `标题 | 说明`。
 
@@ -55,8 +55,17 @@ AGENTS.md「多元表达」  判据：什么形状 → 什么形态、组合与�
 - `ctx.sessions.get(id).snapshotEvents()` 折叠最后一条 `todo/write`。
 - 客户端 4 秒轮询三列；归档会话返回 `session-not-live`。
 
+## 流程动效
+
+- 动画是 `t → 属性` 的纯函数（`applyFlowFrame`）：节点按拓扑序淡入，边按 `stroke-dashoffset` 画出，画完后光点沿边按 `PACKET_PERIOD` 循环。
+- 箭头用 `marker-end`，**必须等描边画完再挂**——marker 不受 `stroke-dashoffset` 影响，提前挂会在终点抢跑。
+- `streaming === true` 时退回 `children`（代码块），settle 后才挂动画，与 Chat 的 `math` 层同一契约。
+- 动效档位存在客户端 localStorage（`presentation-modes.motion.v1`，`off` / `once` / `auto`），不入 Host 状态文件；fence 后缀优先级更高。
+- `prefers-reduced-motion: reduce` 直接画终态；卡片离开视口时停止累计时间；循环时标题栏给暂停按钮（WCAG 2.2.2）。
+
 ## 已知边界
 
 - 注入块不含判据；AGENTS 不含语法。
 - Host 半改动通常需重启；profile 重装时可热加载（实测注入块曾即时更新）。
 - 渲染失败静默回退：fence → 代码块；出图失败见 figure-gen skill 的降级规则。
+- 动效依赖 fence 层 props 的 `streaming`；更旧的 0.3.x 若不传该字段，动画会在流式期间就开始播。

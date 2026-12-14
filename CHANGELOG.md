@@ -4,6 +4,24 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.0] - 2026-12-14
+
+### Added
+
+- Animated `flow` diagrams: nodes fade in and edges draw in topological order, then a
+  packet travels along each edge. The fence suffix `loop` / `once` / `static` overrides
+  the plugin-page setting (关 / 单次 / 循环, default 循环). Browser APIs only — no
+  runtime dependency, no build step.
+
+### Changed
+
+- A `flow` fence renders its raw code block while the message streams and the diagram
+  only once it settles, the same contract Chat's `math` layer uses. Previously the
+  diagram re-laid itself out on every streaming delta.
+- Loop motion paints the finished diagram under `prefers-reduced-motion: reduce`,
+  stops accumulating time while the card is off screen, and offers a pause control in
+  the card header.
+
 ## [0.1.4] - 2026-12-14
 
 ### Changed
