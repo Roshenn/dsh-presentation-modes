@@ -22,7 +22,7 @@ DeepSeek Harness（dsh）插件：四种会话内表达方式 —— 对比矩�
 ![对比矩阵](https://raw.githubusercontent.com/Roshenn/dsh-presentation-modes/main/assets/screenshots/matrix.png)
 ![流程图](https://raw.githubusercontent.com/Roshenn/dsh-presentation-modes/main/assets/screenshots/flow.png)
 ![清单](https://raw.githubusercontent.com/Roshenn/dsh-presentation-modes/main/assets/screenshots/checklist.png)
-![看板视图](https://raw.githubusercontent.com/Roshenn/dsh-presentation-modes/main/assets/screenshots/board-view.png)
+![看板](https://raw.githubusercontent.com/Roshenn/dsh-presentation-modes/main/assets/screenshots/board-fence.png)
 ![开关](https://raw.githubusercontent.com/Roshenn/dsh-presentation-modes/main/assets/screenshots/settings.png)
 
 ## 形态
@@ -32,7 +32,7 @@ DeepSeek Harness（dsh）插件：四种会话内表达方式 —— 对比矩�
 | 对比矩阵 | ` ```matrix ` | 候选 × 维度表 + 胜负条 + 反向条件 | markdown 四块表 |
 | 流程图 | ` ```flow ` | 方框与箭头，支持虚线与一对多；结构（树 / 环 / 径向 / 长链折叠 / 分层）按图形状自动选；边依次画出后由光点沿边循环 | 有序列表 |
 | 清单 | ` ```checklist ` | 分组条目 + 五态图标 + 进度条（只读） | `- [ ]` 列表 |
-| 看板 | ` ```labboard ` + 会话「看板」视图 | 三列卡片；视图读实时 `todo_write` | 两列表格 |
+| 看板 | ` ```labboard ` | 多列卡片 | 两列表格 |
 
 ### 对比矩阵
 
@@ -96,8 +96,6 @@ title: 上线前检查
 导出 | 已验收
 ```
 ````
-
-看板还有一个独立的会话视图页签：把当前会话最后一条 `todo_write` 折成三列，每 4 秒刷新一次。
 
 ## 安装
 
@@ -198,11 +196,11 @@ DSH 兼容性写在 `package.json` 的 `engines.dsh`，安装时由 DSH 强制�
 AGENTS.md（判据：什么形状合身）
         │
 Host 半   lib/index.js   → 每次装配的注入块、开关状态、HTTP 路由
-Client 半 lib/client.js  → fence → 组件、配置页、看板视图
+Client 半 lib/client.js  → fence → 组件、配置页
 ```
 
-- **不调模型、不联网、零依赖**：Host 只注入文字、读写一个 JSON 开关文件；Client 只注册 fence 层与一个会话视图。
-- **Host 路由**：`GET/POST /api/presentation-modes/enabled`（开关状态）、`POST /api/presentation-modes/board`（为看板视图折叠实时会话的 todo）。
+- **不调模型、不联网、零依赖**：Host 只注入文字、读写一个 JSON 开关文件；Client 只注册 fence 层与配置页。
+- **Host 路由**：`GET/POST /api/presentation-modes/enabled`（开关状态）、`POST /api/presentation-modes/clipboard`（把 flow 的 PNG 存盘并写入系统剪贴板）。
 - **状态文件**是纯 JSON，可以手改；文件不存在时视为全部开启。
 
 ## 环境要求

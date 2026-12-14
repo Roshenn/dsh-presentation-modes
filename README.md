@@ -22,7 +22,7 @@ This plugin gives the model four shapes it can emit as fenced blocks. The Client
 ![Comparison matrix](https://raw.githubusercontent.com/Roshenn/dsh-presentation-modes/main/assets/screenshots/matrix.png)
 ![Flow diagram](https://raw.githubusercontent.com/Roshenn/dsh-presentation-modes/main/assets/screenshots/flow.png)
 ![Checklist](https://raw.githubusercontent.com/Roshenn/dsh-presentation-modes/main/assets/screenshots/checklist.png)
-![Board view](https://raw.githubusercontent.com/Roshenn/dsh-presentation-modes/main/assets/screenshots/board-view.png)
+![Board](https://raw.githubusercontent.com/Roshenn/dsh-presentation-modes/main/assets/screenshots/board-fence.png)
 ![Mode switches](https://raw.githubusercontent.com/Roshenn/dsh-presentation-modes/main/assets/screenshots/settings.png)
 
 ## Modes
@@ -32,7 +32,7 @@ This plugin gives the model four shapes it can emit as fenced blocks. The Client
 | Comparison matrix | ` ```matrix ` | Candidate × dimension table with a verdict bar and a reverse-condition line | A markdown four-block table |
 | Flow diagram | ` ```flow ` | Boxes and arrows inline, with dashed edges and fan-out; the structure (tree / ring / radial / folded / layered) follows the shape of the graph; edges draw in, then a packet loops along them | An ordered list |
 | Checklist | ` ```checklist ` | Grouped items with five states and a progress bar (read-only) | A `- [ ]` list |
-| Board | ` ```labboard ` + the **看板 / Board** conversation view | Columns of cards; the view reads live `todo_write` state | A two-column table |
+| Board | ` ```labboard ` | Columns of cards | A two-column table |
 
 ### Comparison matrix
 
@@ -101,8 +101,6 @@ title: 上线前检查
 导出 | 已验收
 ```
 ````
-
-The board also has a dedicated conversation view tab that folds the session's last `todo_write` event into three columns and refreshes every 4 seconds.
 
 ## Install
 
@@ -207,11 +205,11 @@ The plugin's page in **Plugins** has one switch per mode. Switches apply immedia
 AGENTS.md (judgement: which shape fits)
         │
 Host half   lib/index.js   → prompt block per assembly, mode state, HTTP routes
-Client half lib/client.js  → fence → component, config page, board view
+Client half lib/client.js  → fence → component, config page
 ```
 
-- **No model calls, no network, no dependencies.** The Host injects text and reads a JSON flag file; the Client registers fence layers and one conversation view.
-- **Host routes:** `GET/POST /api/presentation-modes/enabled` (mode state) and `POST /api/presentation-modes/board` (fold a live session's todos for the board view).
+- **No model calls, no network, no dependencies.** The Host injects text and reads a JSON flag file; the Client registers fence layers and the config page.
+- **Host routes:** `GET/POST /api/presentation-modes/enabled` (mode state) and `POST /api/presentation-modes/clipboard` (park a flow PNG and write it to the OS clipboard).
 - **State file** is plain JSON, safe to edit by hand; a missing file means every mode is on.
 
 ## Requirements

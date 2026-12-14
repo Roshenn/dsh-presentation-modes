@@ -8,7 +8,7 @@
 AGENTS.md「多元表达」  判据：什么形状 → 什么形态、组合与回退
         ↓
 插件 Host              注入块（enabled 形态 + 一行语法 + 回退）、开关
-插件 Client            fence → 组件渲染、配置面板、看板 View
+插件 Client            fence → 组件渲染、配置面板
 ```
 
 判据只写一次（AGENTS）；语法只写一次（注入块）；两者都不复述对方。
@@ -19,7 +19,7 @@ AGENTS.md「多元表达」  判据：什么形状 → 什么形态、组合与�
 | --- | --- | --- |
 | 对比矩阵 | fence `matrix` | 开 |
 | 流程图 | fence `flow`（draw-in + 沿边光点） | 开 |
-| 看板 | fence `labboard` + `conversation.view` | 开 |
+| 看板 | fence `labboard` | 开 |
 | 清单 | fence `checklist` | 开 |
 
 ## 开关
@@ -55,12 +55,6 @@ AGENTS.md「多元表达」  判据：什么形状 → 什么形态、组合与�
 ## 图片已剥离
 
 知识卡不再是插件的一部分：出图统一走 `figure-gen` skill（drawio / GLM 手绘 / 手绘渲染器三种风格），产出用 `![](路径)` 内联。插件只保留 fence 四种形态。
-
-## 看板数据
-
-- Host 路由 `POST /api/presentation-modes/board`，入参 `{ sessionId }`。
-- `ctx.sessions.get(id).snapshotEvents()` 折叠最后一条 `todo/write`。
-- 客户端 4 秒轮询三列；归档会话返回 `session-not-live`。
 
 ## 流程动效
 

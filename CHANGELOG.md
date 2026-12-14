@@ -4,6 +4,24 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.6.0] - 2026-12-15
+
+### Removed
+
+- The **看板 / Board** conversation view (`conversation.view`, id `lab-board`) and its
+  four-second polling of the session's last `todo_write` state. The board stays available
+  as the `labboard` fence and its per-mode switch; the tab duplicated the todo list
+  without adding a decision aid.
+- Host route `POST /api/presentation-modes/board` and the `sessions` injection that only
+  that route used.
+
+### Changed
+
+- The board mode row in the plugin settings now reads `fence · labboard` and describes
+  the fence; both READMEs and `docs/DETAIL.md` describe the fence only.
+- Storefront screenshots: both READMEs and `screenshots.json` use
+  `assets/screenshots/board-fence.png` in place of the removed `board-view.png`.
+
 ## [0.5.1] - 2026-12-14
 
 ### Added
