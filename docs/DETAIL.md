@@ -73,7 +73,8 @@ AGENTS.md「多元表达」  判据：什么形状 → 什么形态、组合与�
 ## 导出（PNG / GIF）
 
 - 两条路径都先 `inlineSvgForExport()`：把每个元素的 computed `fill` / `stroke`、以及 `<text>` 的字体族与字号写成属性。序列化后的 SVG 与页面 CSS 脱钩，`var(--dsw-*)` 不会解析。
-- **复制**：`drawSvgToCtx()` 画到 2 倍 canvas → `toBlob('image/png')` → `navigator.clipboard.write([ClipboardItem])`；失败则 `downloadBlob()`。
+- **复制**：`drawSvgToCtx()` 画到 2 倍 canvas → `toBlob('image/png')` → `POST api/presentation-modes/clipboard`；Host 把字节写进 `~/.dsh/outbox/presentation-modes/flow-<ISO>.png`，若 `process.versions.electron` 存在再用 `electron.clipboard.writeImage` 写系统剪贴板。返回 `{ ok, path, via }`，`via === 'electron'` 才算原生复制成功；否则依次退回浏览器剪贴板、提示已存路径、下载。
+- 选择 Host 先行而不是纯浏览器：浏览器只能放 `image/png` Blob，微信/Word 一类客户端只认 `CF_DIB`，会粘不出图。Electron 在 Windows 写 `CF_DIB`、macOS 写 `NSPasteboard`，两端同一份代码。
 - **动图**：把 SVG 克隆进离屏容器，逐帧 `applyFlowFrame(t)` → 序列化 → 画进同一张 canvas → `getImageData`，最后 `gifEncode()`。
 - `gifEncode()` 自带中位切分调色板 + LZW，无依赖；编码器在源码里用 `@flow-gif-encoder` 标记包起来，测试脚本按标记抽取后单独喂合成帧验证。
 

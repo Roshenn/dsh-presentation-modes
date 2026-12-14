@@ -4,6 +4,21 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.5.0] - 2026-12-14
+
+### Added
+
+- Host route `POST /api/presentation-modes/clipboard`: parks the PNG in
+  `~/.dsh/outbox/presentation-modes/` and, inside Desktop, writes the OS clipboard
+  natively through Electron's `clipboard.writeImage`. That path works on both Windows
+  (CF_DIB) and macOS (NSPasteboard) and reaches apps that ignore the browser's
+  `image/png` clipboard entry.
+
+### Changed
+
+- 复制 now asks the Host first, then falls back to the browser clipboard, then to an
+  "已存到 outbox" notice, and only then to downloading `flow.png`.
+
 ## [0.4.0] - 2026-12-14
 
 ### Added

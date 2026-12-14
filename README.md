@@ -69,9 +69,11 @@ caption under the name, and reserved words such as 入口 / 失败 / 完成 / �
 box tone.
 
 Two buttons in the card header export it: **复制** rasterises the settled diagram to a 2x
-PNG on the clipboard (falls back to downloading `flow.png`), and **动图** records one loop
-and downloads it as a `flow.gif`. The clipboard only accepts static PNG, which is why the
-animated version is a download.
+PNG, saves it to `~/.dsh/outbox/presentation-modes/`, and puts it on the OS clipboard
+through Electron (Windows CF_DIB / macOS NSPasteboard) — falling back to the browser
+clipboard, then to the saved path, then to downloading `flow.png`. **动图** records one
+loop and downloads it as a `flow.gif`. The clipboard only accepts static PNG, which is why
+the animated version is a download.
 
 ### Checklist
 
