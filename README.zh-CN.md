@@ -95,10 +95,10 @@ title: 上线前检查
 ### 1. DSH 桌面端 ——「插件」页
 
 1. 打开侧边栏 **插件** 页。
-2. 点 **安装**（或 **添加插件**），粘贴安装 spec：
+2. 点 **安装**（或 **添加插件**），粘贴安装 spec（已发布到 npm，`latest` 永远指向最新版本）：
 
    ```text
-   github:Roshenn/dsh-presentation-modes#v0.1.3
+   dsh-presentation-modes@latest
    ```
 
 3. 在插件列表里确认 **Presentation Modes** 已启用（安装后默认启用）。
@@ -107,7 +107,13 @@ title: 上线前检查
 ### 2. `dsh` 命令行
 
 ```sh
-dsh plugin --profile <profile> add github:Roshenn/dsh-presentation-modes#v0.1.3
+dsh plugin --profile <profile> add dsh-presentation-modes@latest
+```
+
+想从 GitHub 装也可以，用浮动 tag spec——pnpm 会把它解析到最高的 release tag，发新版本也不用来改这行：
+
+```text
+github:Roshenn/dsh-presentation-modes#semver:*
 ```
 
 `<profile>` 是你实际运行的 profile：`dsh web` 用 `web`；用桌面端自带的 `dsh` 命令时用 `desktop`。npm 安装的 `dsh` 不能管理 `desktop` profile。
@@ -118,19 +124,17 @@ dsh plugin --profile <profile> add github:Roshenn/dsh-presentation-modes#v0.1.3
 
 ### 更新
 
-换成新 tag 重装即可。tag spec 不会出现应用内 **Update** 按钮，因为 Plugin Manager 只对钉到完整 40 位 commit 的 Git 包提供更新：
+用 registry spec 时应用内 **Update** 按钮可用——Plugin Manager 会去 npm 查新版本：
 
 ```sh
-dsh plugin --profile <profile> add github:Roshenn/dsh-presentation-modes#v0.1.4
+dsh plugin --profile <profile> add dsh-presentation-modes@latest
 ```
 
-想用应用内 **Update** 按钮，就改装完整 commit：
+用下面的浮动 GitHub spec 时，每次重装都会解析到最高的 release tag，命令永远不用改：
 
 ```text
-github:Roshenn/dsh-presentation-modes#<40 位 commit SHA>
+github:Roshenn/dsh-presentation-modes#semver:*
 ```
-
-每个 GitHub Release 正文里都写了对应 tag 的完整 SHA。
 
 ### 开发安装
 

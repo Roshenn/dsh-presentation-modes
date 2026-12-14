@@ -95,10 +95,11 @@ Three routine install paths, most routine first:
 ### 1. DSH Desktop — Plugins page
 
 1. Open **Plugins** in the sidebar.
-2. Choose **Install** (or **Add plugin**) and paste the spec:
+2. Choose **Install** (or **Add plugin**) and paste the spec (published on npm; `latest` always
+   resolves to the newest release):
 
    ```text
-   github:Roshenn/dsh-presentation-modes#v0.1.3
+   dsh-presentation-modes@latest
    ```
 
 3. Confirm **Presentation modes** is enabled in the bundle list; installation enables it by default.
@@ -107,7 +108,14 @@ Three routine install paths, most routine first:
 ### 2. `dsh` command line
 
 ```sh
-dsh plugin --profile <profile> add github:Roshenn/dsh-presentation-modes#v0.1.3
+dsh plugin --profile <profile> add dsh-presentation-modes@latest
+```
+
+Installing from GitHub instead? Use the floating tag spec — pnpm resolves it to the highest release
+tag, so the line never goes stale when a new version ships:
+
+```text
+github:Roshenn/dsh-presentation-modes#semver:*
 ```
 
 `<profile>` is the profile you actually run: `web` for `dsh web`, or `desktop` when you use the `dsh` command bundled with the Desktop app. An npm-installed `dsh` cannot manage the `desktop` profile.
@@ -118,19 +126,19 @@ The plugin is submitted for listing. Once it is indexed, search for **Presentati
 
 ### Update
 
-Reinstall with the newer tag. A tag-pinned spec gets no in-app **Update** button, because Plugin Manager only updates a Git bundle pinned to a full 40-character commit:
+With the registry spec, the in-app **Update** button works — Plugin Manager checks npm for a newer
+version:
 
 ```sh
-dsh plugin --profile <profile> add github:Roshenn/dsh-presentation-modes#v0.1.4
+dsh plugin --profile <profile> add dsh-presentation-modes@latest
 ```
 
-If you want the in-app **Update** button, install a full commit instead of a tag:
+With the floating GitHub spec below, every reinstall resolves to the highest release tag, so the
+command never needs editing:
 
 ```text
-github:Roshenn/dsh-presentation-modes#<40-character commit SHA>
+github:Roshenn/dsh-presentation-modes#semver:*
 ```
-
-Each GitHub release names the full SHA of its tag.
 
 ### Development install
 

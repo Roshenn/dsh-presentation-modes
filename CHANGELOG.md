@@ -4,6 +4,16 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.4] - 2026-12-14
+
+### Changed
+
+- Install docs point at the npm package (`dsh-presentation-modes@latest`) instead of a pinned tag;
+  the GitHub fallback uses `github:Roshenn/dsh-presentation-modes#semver:*`, which always resolves to
+  the highest release tag.
+- Update section: a registry spec gets the in-app **Update** button; the floating GitHub spec never
+  needs editing for a new release.
+
 ## [0.1.3] - 2026-12-14
 
 ### Changed
