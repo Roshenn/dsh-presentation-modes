@@ -4,6 +4,14 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.1] - 2026-12-14
+
+### Added
+
+- Storefront screenshots under `assets/screenshots/` and `screenshots.json`:
+  matrix, flow, checklist, board view and the per-mode switches.
+- Bilingual README screenshot section.
+
 ## [0.1.0] - 2026-12-14
 
 First public release. Consolidates the locally developed plugin into a

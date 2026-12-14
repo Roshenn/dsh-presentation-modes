@@ -17,6 +17,14 @@ DeepSeek Harness（dsh）插件：四种会话内表达方式 —— 对比矩�
 
 这个插件给模型四种可以用 fence 直接写出来的形状：Client 半把每个 fence 变成组件，Host 半在每次装配时告诉模型哪些形态开着、语法是什么。**整个渲染不调用模型**——组件用的就是回答里已有的文字。
 
+## 截图
+
+![对比矩阵](https://raw.githubusercontent.com/Roshenn/dsh-presentation-modes/main/assets/screenshots/matrix.png)
+![流程图](https://raw.githubusercontent.com/Roshenn/dsh-presentation-modes/main/assets/screenshots/flow.png)
+![清单](https://raw.githubusercontent.com/Roshenn/dsh-presentation-modes/main/assets/screenshots/checklist.png)
+![看板视图](https://raw.githubusercontent.com/Roshenn/dsh-presentation-modes/main/assets/screenshots/board-view.png)
+![开关](https://raw.githubusercontent.com/Roshenn/dsh-presentation-modes/main/assets/screenshots/settings.png)
+
 ## 形态
 
 | 形态 | fence | 画成什么 | 关闭时退回 |
