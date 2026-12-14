@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Conversation presentation modes",
+    "description": "Four ways to present inside a conversation: comparison matrix, flow diagram, checklist, and board. Each can be toggled; the toggle decides what the model is told it may use.",
+    "detail": "docs/DETAIL.md"
+  }
+}

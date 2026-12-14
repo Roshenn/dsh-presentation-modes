@@ -1,0 +1,7 @@
+# dsh-presentation-modes bundle patch: mount the host half as one cordis row.
+# The package's dsh.bundle.patch points here; the row loads lib/index.js as a
+# plain cordis plugin, which registers the prompt block and the two HTTP routes.
+- insert:
+    - id: presentation-modes
+      name: 'dsh-presentation-modes'
+      config: {}

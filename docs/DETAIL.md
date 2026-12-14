@@ -1,0 +1,62 @@
+# 会话多元表达（presentation-modes）
+
+会话内的多形态表达：**判据在 AGENTS.md，做法与渲染在这里**。两层链路，没有 skill。
+
+## 链路
+
+```
+AGENTS.md「多元表达」  判据：什么形状 → 什么形态、组合与回退
+        ↓
+插件 Host              注入块（enabled 形态 + 一行语法 + 回退）、开关
+插件 Client            fence → 组件渲染、配置面板、看板 View
+```
+
+判据只写一次（AGENTS）；语法只写一次（注入块）；两者都不复述对方。
+
+## 形态与默认开关
+
+| 形态 | 载体 | 默认 |
+| --- | --- | --- |
+| 对比矩阵 | fence `matrix` | 开 |
+| 流程图 | fence `flow` | 开 |
+| 看板 | fence `labboard` + `conversation.view` | 开 |
+| 清单 | fence `checklist` | 开 |
+
+## 开关
+
+- 状态文件：`~/.dsh/storages/presentation-modes/enabled.json`（缺失=按上表默认）。
+- 面板：插件页「交互方式」，写文件并即时改客户端；Host 下一步生效。
+- 工具门控：`ctx.tools.register(def, { when: () => enabled(key) })`——关闭后不进 schema。
+- fence 门控：客户端同源读 localStorage（从文件 hydrate），关闭后回退代码块。
+
+## 注入块（每次装配生成）
+
+```
+可用表达形态（插件实时开关；不在列表 = 已关闭，走其回退）：
+- 对比矩阵：```matrix 里写 `dims: A | B | C` …；关闭时用 markdown 四块表
+- 流程图：```flow 里写 `A -> B | 标签` …；关闭时用有序列表
+…
+```
+
+## fence 语法速查
+
+- `matrix`：`dims: A | B | C` + `候选: 值 | 值 | 值` + 可选 `verdict:` / `reverse:`；dims 2–5、候选 2–5、格子数须相等，否则回退代码块。
+- `flow`：`A -> B | 标签`，`-->` 虚线，`&`/`,`/`+`/`、` 一对多。
+- `checklist`：`title:` + `# 分组` + `- [x]/[~]/[!]/[-]/[ ] 条目`。
+- `labboard`：`# 列名` + `标题 | 说明`。
+
+## 图片已剥离
+
+知识卡不再是插件的一部分：出图统一走 `figure-gen` skill（drawio / GLM 手绘 / 手绘渲染器三种风格），产出用 `![](路径)` 内联。插件只保留 fence 四种形态。
+
+## 看板数据
+
+- Host 路由 `POST /api/presentation-modes/board`，入参 `{ sessionId }`。
+- `ctx.sessions.get(id).snapshotEvents()` 折叠最后一条 `todo/write`。
+- 客户端 4 秒轮询三列；归档会话返回 `session-not-live`。
+
+## 已知边界
+
+- 注入块不含判据；AGENTS 不含语法。
+- Host 半改动通常需重启；profile 重装时可热加载（实测注入块曾即时更新）。
+- 渲染失败静默回退：fence → 代码块；出图失败见 figure-gen skill 的降级规则。

@@ -1,0 +1,40 @@
+# Changelog
+
+All notable changes to this project are documented here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project
+adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [0.1.0] - 2026-12-14
+
+First public release. Consolidates the locally developed plugin into a
+standalone bundle; image generation is intentionally out of scope.
+
+### Added
+
+- Host half (`lib/index.js`, no build step): per-assembly prompt block listing
+  the enabled modes with their fence syntax and fallback; mode state stored in
+  `~/.dsh/storages/presentation-modes/enabled.json`.
+- HTTP routes `GET/POST /api/presentation-modes/enabled` (mode state) and
+  `POST /api/presentation-modes/board` (fold a live session's `todo_write` into
+  board columns).
+- Client half (`lib/client.js`, no build step): fence layers for `matrix`,
+  `flow`, `checklist`, `labboard`; one configuration page under Plugins; one
+  Conversation view (`lab-board`).
+- Comparison matrix renderer: `dims:` / candidate rows / optional `verdict:`
+  and `reverse:`, rendered as a table with a verdict bar; falls back to the raw
+  code block when the shape is invalid.
+- Flow renderer: `A -> B | label`, `-->` dashed edges, `&` / `,` / `+` fan-out,
+  inline SVG.
+- Checklist renderer: `title:` + `# group` + five states
+  (`[x] [~] [!] [-] [ ]`), progress bar, read-only.
+- Board renderer: `# column` + `title | note`, plus a three-column conversation
+  view that reads the session's last todo event every 4 seconds.
+- Per-mode toggles: disabling a mode removes it from the Host block and hides
+  its renderer, with the documented fallback.
+- Zero runtime dependencies; plain ESM, no build step.
+
+### Notes
+
+- Judgement (which shape fits which conclusion) lives in the user's
+  `AGENTS.md`; this plugin only supplies the syntax and the renderers.
+- Image generation is not part of this package.

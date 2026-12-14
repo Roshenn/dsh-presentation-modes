@@ -1,0 +1,61 @@
+{
+  "name": "dsh-presentation-modes",
+  "version": "0.1.0",
+  "description": "DeepSeek Harness (dsh) plugin: four in-chat presentation modes — comparison matrix, flow diagram, checklist and board — chosen by the model, toggled per mode, and rendered as components instead of plain text.",
+  "license": "MIT",
+  "author": "Roshenn",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Roshenn/dsh-presentation-modes.git"
+  },
+  "homepage": "https://github.com/Roshenn/dsh-presentation-modes#readme",
+  "bugs": {
+    "url": "https://github.com/Roshenn/dsh-presentation-modes/issues"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "presentation",
+    "matrix",
+    "flowchart",
+    "checklist",
+    "kanban",
+    "markdown"
+  ],
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "locale",
+    "docs",
+    "cordis.patch.yml",
+    "README.md",
+    "README.zh-CN.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20",
+    "dsh": ">=0.3.0-rc.1"
+  },
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  }
+}
