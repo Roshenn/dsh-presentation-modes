@@ -41,7 +41,14 @@ AGENTS.md「多元表达」  判据：什么形状 → 什么形态、组合与�
 ## fence 语法速查
 
 - `matrix`：`dims: A | B | C` + `候选: 值 | 值 | 值` + 可选 `verdict:` / `reverse:`；dims 2–5、候选 2–5、格子数须相等，否则回退代码块。
-- `flow`：`A -> B | 标签`，`-->` 虚线，`&`/`,`/`+`/`、` 一对多；首行可加 `loop`/`once`/`static` 控制动效。
+- `flow`：`A -> B | 标签`，`-->` 虚线，`&`/`,`/`+`/`、` 一对多；节点可写 `网关(入口)` 加标记；首行可加 `loop`/`once`/`static` 控制动效。
+
+## 流程结构（自动选择）
+
+- 判据在 `classifyFlow`：环 → `ring`；出度 ≥4 → `radial`；单链且 n>5 → `folded`；有分支且入度 ≤1 → `tree`；否则 `layered`。
+- 每种布局返回统一的 `{ kind, W, H, pos, edges, order }`；`edges[i].d` 是完整 path，动效只认 path，所以加结构不用改动效。
+- 跨列跳边（`|Δdepth| > 1`）在 `layered` 里向下拱 52px，否则会被中间节点挡住；标签画在节点之上。
+- 结构判定失败或返回 null（如 radial 的辐条 <3）一律回退 `layered`。
 - `checklist`：`title:` + `# 分组` + `- [x]/[~]/[!]/[-]/[ ] 条目`。
 - `labboard`：`# 列名` + `标题 | 说明`。
 

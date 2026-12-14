@@ -4,6 +4,25 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.0] - 2026-12-14
+
+### Added
+
+- Five auto-selected structures, chosen from the shape of the graph alone — no fence
+  keyword: `tree` when a node branches and nothing merges, `ring` when the edges close
+  into a cycle, `radial` when one node fans out to four or more, `folded` when a single
+  chain runs past five hops, `layered` as the fallback. The card badge names the one
+  that won.
+- Node markers: `网关(入口)` renders 入口 as a caption under the name instead of part of
+  it. Reserved words take a tone — 入口/开始, 失败/异常/阻塞, 结束/完成, 异步/可选 —
+  anything else stays a neutral caption.
+
+### Changed
+
+- Edge labels paint above the node boxes, and an edge that skips a whole column bows
+  below the row so it is not hidden behind the boxes it passes.
+- Small diagrams no longer scale past their natural width.
+
 ## [0.2.0] - 2026-12-14
 
 ### Added

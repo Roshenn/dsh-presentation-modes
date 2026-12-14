@@ -30,7 +30,7 @@ This plugin gives the model four shapes it can emit as fenced blocks. The Client
 | Mode | Fence | What it draws | When the mode is off |
 | --- | --- | --- | --- |
 | Comparison matrix | ` ```matrix ` | Candidate × dimension table with a verdict bar and a reverse-condition line | A markdown four-block table |
-| Flow diagram | ` ```flow ` | Boxes and arrows inline, with dashed edges and fan-out; edges draw in, then a packet loops along them | An ordered list |
+| Flow diagram | ` ```flow ` | Boxes and arrows inline, with dashed edges and fan-out; the structure (tree / ring / radial / folded / layered) follows the shape of the graph; edges draw in, then a packet loops along them | An ordered list |
 | Checklist | ` ```checklist ` | Grouped items with five states and a progress bar (read-only) | A `- [ ]` list |
 | Board | ` ```labboard ` + the **看板 / Board** conversation view | Columns of cards; the view reads live `todo_write` state | A two-column table |
 
@@ -60,6 +60,13 @@ reverse: 若三个月内必须上线，改选现成
 Drawing is animated: nodes fade in along the topological order, edges draw in after them,
 then a packet travels along each edge. Add `static`, `once` or `loop` to the fence line to
 override the plugin setting; `prefers-reduced-motion: reduce` renders the finished diagram.
+
+The layout is picked from the graph itself, with no keyword: a cycle becomes a ring, a node
+with four or more outgoing edges becomes a radial hub, a single chain longer than five hops
+folds into rows, a branching graph with no merges becomes a top-down tree, and everything
+else stays layered left-to-right. A node may carry a marker — `网关(入口)` paints 入口 as a
+caption under the name, and reserved words such as 入口 / 失败 / 完成 / 异步 also set the
+box tone.
 
 ### Checklist
 
