@@ -21,6 +21,7 @@ DeepSeek Harness（dsh）插件：五种会话内表达方式 —— 对比矩�
 
 ![对比矩阵](https://raw.githubusercontent.com/Roshenn/dsh-presentation-modes/main/assets/screenshots/matrix.png)
 ![流程图](https://raw.githubusercontent.com/Roshenn/dsh-presentation-modes/main/assets/screenshots/flow.png)
+![对比图](https://raw.githubusercontent.com/Roshenn/dsh-presentation-modes/main/assets/screenshots/compare.png)
 ![清单](https://raw.githubusercontent.com/Roshenn/dsh-presentation-modes/main/assets/screenshots/checklist.png)
 ![看板](https://raw.githubusercontent.com/Roshenn/dsh-presentation-modes/main/assets/screenshots/board-fence.png)
 ![开关](https://raw.githubusercontent.com/Roshenn/dsh-presentation-modes/main/assets/screenshots/settings.png)

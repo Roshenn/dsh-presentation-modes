@@ -21,6 +21,7 @@ This plugin gives the model five shapes it can emit as fenced blocks. The Client
 
 ![Comparison matrix](https://raw.githubusercontent.com/Roshenn/dsh-presentation-modes/main/assets/screenshots/matrix.png)
 ![Flow diagram](https://raw.githubusercontent.com/Roshenn/dsh-presentation-modes/main/assets/screenshots/flow.png)
+![Before/after compare](https://raw.githubusercontent.com/Roshenn/dsh-presentation-modes/main/assets/screenshots/compare.png)
 ![Checklist](https://raw.githubusercontent.com/Roshenn/dsh-presentation-modes/main/assets/screenshots/checklist.png)
 ![Board](https://raw.githubusercontent.com/Roshenn/dsh-presentation-modes/main/assets/screenshots/board-fence.png)
 ![Mode switches](https://raw.githubusercontent.com/Roshenn/dsh-presentation-modes/main/assets/screenshots/settings.png)
