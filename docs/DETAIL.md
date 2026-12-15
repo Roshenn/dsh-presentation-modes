@@ -1,6 +1,6 @@
 # 会话多元表达（presentation-modes）
 
-会话内的多形态表达：**判据在 AGENTS.md，做法与渲染在这里**。两层链路，没有 skill。
+会话内的多形态表达：**判据在 AGENTS.md，做法与渲染在这里**。纯文本形态走两层链路；`compare` 的截图由 `screenshot` skill 的 `scripts/compare_sheet.py` 产出并校验。
 
 ## 链路
 
@@ -21,6 +21,7 @@ AGENTS.md「多元表达」  判据：什么形状 → 什么形态、组合与�
 | 流程图 | fence `flow`（draw-in + 沿边光点） | 开 |
 | 看板 | fence `labboard` | 开 |
 | 清单 | fence `checklist` | 开 |
+| 对比图 | fence `compare`（引用 before/after 截图） | 开 |
 
 ## 开关
 
@@ -35,6 +36,7 @@ AGENTS.md「多元表达」  判据：什么形状 → 什么形态、组合与�
 可用表达形态（插件实时开关；不在列表 = 已关闭，走其回退）：
 - 对比矩阵：```matrix 里写 `dims: A | B | C` …；关闭时用 markdown 四块表
 - 流程图：```flow 里写 `A -> B | 标签` …，可加 `loop` / `once` / `static`；关闭时用有序列表
+- 对比图：```compare 里写 `before: <绝对路径> | <caption>` 和 `after: <绝对路径> | <caption>`；关闭时用两张 markdown 图 + 一行结论
 …
 ```
 
@@ -42,6 +44,7 @@ AGENTS.md「多元表达」  判据：什么形状 → 什么形态、组合与�
 
 - `matrix`：`dims: A | B | C` + `候选: 值 | 值 | 值` + 可选 `verdict:` / `reverse:`；dims 2–5、候选 2–5、格子数须相等，否则回退代码块。
 - `flow`：`A -> B | 标签`，`-->` 虚线，`&`/`,`/`+`/`、` 一对多；节点可写 `网关(入口)` 加标记；首行可加 `loop`/`once`/`static` 控制动效。
+- `compare`：`before: <绝对路径> | <caption>` + `after: <绝对路径> | <caption>`，缺一边或非绝对路径回退代码块；`screenshot` skill 的 `scripts/compare_sheet.py` 校验同宽、复制到 outbox 并输出 fence。
 
 ## 流程结构（自动选择）
 
@@ -52,10 +55,11 @@ AGENTS.md「多元表达」  判据：什么形状 → 什么形态、组合与�
 - 结构判定失败或返回 null（如 radial 的辐条 <3）一律回退 `layered`。
 - `checklist`：`title:` + `# 分组` + `- [x]/[~]/[!]/[-]/[ ] 条目`。
 - `labboard`：`# 列名` + `标题 | 说明`。
+- `compare` 渲染：Client 用 `api/file?path=`（DSH 已用于 Markdown 本地图片）加载两图；上下堆叠，红 `#b42318` BEFORE / 绿 `#067647` AFTER 标题条；图片宽度差 >1px 时显示警告，加载失败时显示路径。`streaming` 或关闭时退回 `children`。
 
 ## 图片已剥离
 
-知识卡不再是插件的一部分：出图统一走 `figure-gen` skill（drawio / GLM 手绘 / 手绘渲染器三种风格），产出用 `![](路径)` 内联。插件只保留 fence 四种形态。
+知识卡不再是插件的一部分：出图统一走 `figure-gen` skill（drawio / GLM 手绘 / 手绘渲染器三种风格），产出用 `![](路径)` 内联。插件保留五种 fence 形态；其中 `compare` 只引用已有截图（截图由 `screenshot` skill 产出并校验），不负责截图或合成。
 
 ## 流程动效
 
@@ -79,3 +83,4 @@ AGENTS.md「多元表达」  判据：什么形状 → 什么形态、组合与�
 - Host 半改动通常需重启；profile 重装时可热加载（实测注入块曾即时更新）。
 - 渲染失败静默回退：fence → 代码块；出图失败见 figure-gen skill 的降级规则。
 - 动效依赖 fence 层 props 的 `streaming`；更旧的 0.3.x 若不传该字段，动画会在流式期间就开始播。
+- `compare` 引用会话外的本地图片，不是自包含 fence：outbox 文件被清理或换机后会裂图；需要跨机时把图片作为附件重新提供。

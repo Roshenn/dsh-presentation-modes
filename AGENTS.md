@@ -27,7 +27,7 @@
 
 ## 3. 边界
 
-- **图片生成不在本包内**：出图走 `figure-gen` skill（drawio / GLM / 手绘渲染器），本仓库只负责会话内四种形态。
+- **图片生成不在本包内**：出图走 `figure-gen` skill（drawio / GLM / 手绘渲染器），本仓库只负责会话内五种形态；`compare` 只引用已有 before/after 截图（由 `screenshot` skill 产出并校验），不负责截图或合成。
 - 不引入运行时依赖；`lib/` 保持可直接加载的 ESM。
 - Host 改动通常需要重启宿主；Client 改动刷新页面即可。
 - 状态文件在用户目录（`~/.dsh/storages/presentation-modes/`），不要提交进仓库。

@@ -1,12 +1,12 @@
 # dsh-presentation-modes
 
-DeepSeek Harness（dsh）插件：四种会话内表达方式 —— 对比矩阵、流程图、清单、交付看板。模型选形状，插件把它渲染成组件，而不是一大段平铺文字。
+DeepSeek Harness（dsh）插件：五种会话内表达方式 —— 对比矩阵、流程图、清单、交付看板、对比图。模型选形状，插件把它渲染成组件，而不是一大段平铺文字。
 
 <p>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue?style=flat-square" alt="License"></a>
   <img src="https://img.shields.io/badge/dsh-%3E%3D0.3.0--rc.1-4B32C3?style=flat-square" alt="dsh engines">
   <img src="https://img.shields.io/badge/node-%3E%3D20-339933?style=flat-square&logo=node.js&logoColor=white" alt="Node.js">
-  <img src="https://img.shields.io/badge/modes-4-black?style=flat-square" alt="Modes">
+  <img src="https://img.shields.io/badge/modes-5-black?style=flat-square" alt="Modes">
 </p>
 
 [English](./README.md)
@@ -15,7 +15,7 @@ DeepSeek Harness（dsh）插件：四种会话内表达方式 —— 对比矩�
 
 一段长回答，如果内容本身是「几个候选项的对照」「几个环节的先后」「一批事项的状态」「几组横向归类」，最终往往只剩下散文和项目符号。读者要在脑子里重新搭结构，模型也要每轮用文字重复同一套结构。
 
-这个插件给模型四种可以用 fence 直接写出来的形状：Client 半把每个 fence 变成组件，Host 半在每次装配时告诉模型哪些形态开着、语法是什么。**整个渲染不调用模型**——组件用的就是回答里已有的文字。
+这个插件给模型五种可以用 fence 直接写出来的形状：Client 半把每个 fence 变成组件，Host 半在每次装配时告诉模型哪些形态开着、语法是什么。**整个渲染不调用模型**——四种形态用的就是回答里已有的文字，`compare` 额外渲染一对 before/after 截图。
 
 ## 截图
 
@@ -33,6 +33,7 @@ DeepSeek Harness（dsh）插件：四种会话内表达方式 —— 对比矩�
 | 流程图 | ` ```flow ` | 方框与箭头，支持虚线与一对多；结构（树 / 环 / 径向 / 长链折叠 / 分层）按图形状自动选；边依次画出后由光点沿边循环 | 有序列表 |
 | 清单 | ` ```checklist ` | 分组条目 + 五态图标 + 进度条（只读） | `- [ ]` 列表 |
 | 看板 | ` ```labboard ` | 多列卡片 | 两列表格 |
+| 对比图 | ` ```compare ` | 两张截图上下堆叠：红色 BEFORE 标题条 + 图片，绿色 AFTER 标题条 + 图片 | 两张 markdown 图 + 一行结论 |
 
 ### 对比矩阵
 
@@ -101,6 +102,21 @@ title: 上线前检查
 导出 | 已验收
 ```
 ````
+
+### 对比图
+
+````text
+```compare
+before: C:\Users\you\.dsh\outbox\compare\2026-12-15-flow\before.png | node names are cut at 11 chars
+after: C:\Users\you\.dsh\outbox\compare\2026-12-15-flow\after.png | node names wrap, boxes grow
+```
+````
+
+由 `screenshot` skill 截取两张图并运行 `scripts/compare_sheet.py`：脚本拒绝宽度不一致的图，
+把两帧复制到 `~/.dsh/outbox/compare/<日期>-<slug>/`，写 manifest 并打印上面的 fence。
+插件只负责渲染，复用 DSH 已认证的 `api/file?path=` 图片路由，不负责截图或合成；路径必须是
+绝对路径，缺一边时回退为代码块；客户端发现两张图加载宽度差超过 1px 时会给出警告。
+caption 可选，渲染为 `BEFORE — caption` / `AFTER — caption`。
 
 ## 安装
 

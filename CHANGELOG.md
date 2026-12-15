@@ -4,6 +4,18 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.7.0] - 2026-12-15
+
+### Added
+
+- **Compare mode** (`compare` fence): `before:` / `after:` absolute image paths with optional captions render as a vertical red BEFORE / green AFTER evidence sheet. The client reuses DSH's authenticated `api/file?path=` image route; no new Host route and no runtime dependency.
+- The settings page has a fifth toggle and thumbnail. When the mode is disabled, a side is missing, a path is not absolute, or the fence is still streaming, `compare` falls back to the raw code block. The client warns when loaded images differ in width by more than 1px and shows the path if an image fails to load.
+- Screenshot skill integration: `scripts/compare_sheet.py` requires equal pixel widths, copies both frames to `~/.dsh/outbox/compare/<YYYY-MM-DD>-<slug>/`, writes a manifest, and prints the fence.
+
+### Changed
+
+- Mode count, locales, package description, both READMEs and `docs/DETAIL.md` now describe five modes.
+
 ## [0.6.1] - 2026-12-15
 
 ### Fixed
