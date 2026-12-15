@@ -48,7 +48,7 @@ reverse: 若三个月内必须上线，改选现成
 ```
 ````
 
-Long cell text and long candidate names wrap inside their columns; rows grow taller instead of being clipped with an ellipsis.
+Long cell text and long candidate names wrap inside their columns; rows grow taller instead of being clipped with an ellipsis. Columns are sized from their content: short fields such as priority take only the width they need, while longer fields get the space they save. Responsive minimum widths keep every column readable on narrow screens.
 
 ### Flow diagram
 

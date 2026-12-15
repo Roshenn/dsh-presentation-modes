@@ -43,6 +43,7 @@ AGENTS.md「多元表达」  判据：什么形状 → 什么形态、组合与�
 ## fence 语法速查
 
 - `matrix`：`dims: A | B | C` + `候选: 值 | 值 | 值` + 可选 `verdict:` / `reverse:`；dims 2–5、候选 2–5、格子数须相等，否则回退代码块。
+- 矩阵列宽由内容决定：原生 `<table>` + `table-layout: auto`，短列（优先级、行名）按内容收窄，长列获得余量；每列用响应式 `clamp()` 最小宽度保底，窄屏仍完整换行；列头与行名使用 `th scope`，窄屏不产生横向滚动。
 - `flow`：`A -> B | 标签`，`-->` 虚线，`&`/`,`/`+`/`、` 一对多；节点可写 `网关(入口)` 加标记；首行可加 `loop`/`once`/`static` 控制动效。
 - `compare`：`before: <绝对路径> | <caption>` + `after: <绝对路径> | <caption>`，缺一边或非绝对路径回退代码块；`screenshot` skill 的 `scripts/compare_sheet.py` 校验同宽、复制到 outbox 并输出 fence。
 

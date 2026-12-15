@@ -4,6 +4,12 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.8.0] - 2026-12-16
+
+### Changed
+
+- **Matrix**: dimensions no longer share one equal `1fr` track. The comparison matrix now uses native `table-layout: auto` with responsive minimum-width floors, so short columns such as `优先级` shrink to their content and long columns receive the freed width. Existing wrapping is preserved, the card does not scroll horizontally at tested widths, and headers / row names use table semantics.
+
 ## [0.7.1] - 2026-12-15
 
 ### Fixed
