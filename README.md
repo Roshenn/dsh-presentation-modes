@@ -76,6 +76,10 @@ Long node names, markers and edge labels wrap instead of being truncated. Node b
 vertically to fit the longest label, and edge labels stay inside the gap between columns.
 Labels on crossing edges are staggered along their edges so they stay readable.
 
+Tall diagrams keep their natural height instead of being squeezed into a 320px box: the card
+scrolls them inside a 420px viewport, with a bottom fade and a "向下滚动查看全部" hint that
+disappears at the end. Wide diagrams still fit the card width.
+
 Two buttons in the card header export it: **复制** rasterises the settled diagram to a 2x
 PNG, saves it to `~/.dsh/outbox/presentation-modes/`, and puts it on the OS clipboard
 through Electron (Windows CF_DIB / macOS NSPasteboard) — falling back to the browser

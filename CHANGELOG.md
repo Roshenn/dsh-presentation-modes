@@ -4,6 +4,12 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.7.1] - 2026-12-15
+
+### Fixed
+
+- **Flow**: tall TREE diagrams no longer shrink to fit the 320px SVG height cap, which reduced 13px labels to roughly 5px. The SVG now keeps its natural height inside a 420px scroll viewport; a bottom fade and "向下滚动查看全部" hint appear until the reader reaches the end. The viewport is keyboard-focusable with a visible brand focus ring. Wide diagrams still fit the card width.
+
 ## [0.7.0] - 2026-12-15
 
 ### Added
