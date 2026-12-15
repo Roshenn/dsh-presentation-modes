@@ -46,6 +46,8 @@ reverse: 若三个月内必须上线，改选现成
 ```
 ````
 
+Long cell text and long candidate names wrap inside their columns; rows grow taller instead of being clipped with an ellipsis.
+
 ### Flow diagram
 
 ````text
@@ -67,6 +69,10 @@ folds into rows, a branching graph with no merges becomes a top-down tree, and e
 else stays layered left-to-right. A node may carry a marker — `网关(入口)` paints 入口 as a
 caption under the name, and reserved words such as 入口 / 失败 / 完成 / 异步 also set the
 box tone.
+
+Long node names, markers and edge labels wrap instead of being truncated. Node boxes grow
+vertically to fit the longest label, and edge labels stay inside the gap between columns.
+Labels on crossing edges are staggered along their edges so they stay readable.
 
 Two buttons in the card header export it: **复制** rasterises the settled diagram to a 2x
 PNG, saves it to `~/.dsh/outbox/presentation-modes/`, and puts it on the OS clipboard

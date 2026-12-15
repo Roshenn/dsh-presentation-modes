@@ -4,6 +4,13 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.6.1] - 2026-12-15
+
+### Fixed
+
+- **Matrix**: cells no longer use single-line `overflow: hidden` / `text-overflow: ellipsis`; long cell text and long candidate names wrap inside their columns and rows grow vertically instead of clipping.
+- **Flow**: node names and markers wrap to the box width with the boxes growing vertically, replacing the 12-character `…` truncation. Edge labels also wrap, stay inside the column gap, get a background halo, and are staggered along their edges to avoid colliding, so long or crossing labels remain complete and no longer paint over node text or each other.
+
 ## [0.6.0] - 2026-12-15
 
 ### Removed
