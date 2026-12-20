@@ -4,6 +4,57 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.9.0] - 2026-12-20
+
+### Added
+
+- **Flow chains**: write a whole chain on one line (`A -> B -> C -> D | label`). Each hop
+  becomes its own node and edge; a trailing `|` / `:` label belongs only to the last hop (or
+  to every edge of a final fan-out), and target lists (`&`, `,`, `+`, `、`) fan out at any
+  hop. The label is cut before arrow tokenisation, so labels may themselves contain arrows,
+  pipes or colons.
+- Parenthesised markers now protect arrows, colons and commas (`计划与校验(预览=提交)`), and
+  markers no longer split a node's identity. Chain/fan-out recognition uses an explicit
+  per-hop scanner instead of one arrow regex.
+- **Layered layout** has a two-band mode for 4–6 depth columns (4→3+1, 5→3+2, 6→3+3), so the
+  five-column example renders 618px wide at 1:1 instead of 1042px at 0.65 scale. Node rows
+  align to upstream/downstream neighbours and remain stable when input lines are reordered.
+- Regression suite (`node --test test/*.test.mjs`) covering chains, labels, wrapping, every
+  layout kind, label collision, band routing, input-order determinism, arrow endpoints and
+  the animation schedule.
+
+### Fixed
+
+- **Flow recognition / display** (reported screenshot): `拖拽 / 表单 / 键盘 -> 语义命令 ->
+  计划与校验(预览=提交) -> 有效文档 | 二次事务` was collapsed into one node whose text was
+  an arrow chain, and `预览=提交` was swallowed as name text. It now parses into 6 nodes and
+  5 edges; `二次事务` labels the final `计划与校验 → 有效文档` hop.
+- Edge labels no longer sit on the stroke or under the looping packet: placement tries
+  normal-offset positions on both sides at several points along the edge and rejects nodes,
+  labels, all edge paths and arrowheads. Dense graphs that exhaust those candidates scan the
+  free canvas for the nearest clear slot, falling back to the least-overlapping box only if
+  none exists. Paint order is now paths → dots → nodes → labels.
+- `长卷 / 篇幕 / 章级点图` no longer wraps to a one-character `图` line, and label wrapping
+  gets the same CJK orphan guard.
+- The flow card header showed the raw internal slot name `conversation.chat.markdown.fence`;
+  it now shows `fence · flow`.
+- Cross-column skip edges and cross-band joins are routed around non-endpoint nodes: a top
+  lane, a gutter beside a blocked end, a bottom lane below all boxes, a gap cubic, or a
+  side-gutter polyline. A blocked top lane no longer falls back to an unchecked bow through
+  the lower band. `radial` now requires a pure hub-and-spoke star; extra chords stay
+  `layered` instead of being drawn straight through the hub.
+- Ring labels use the true curve midpoint (not the control point), ring/radial arrowheads
+  end on the target box boundary, each card has a unique arrow marker id, and a redraw
+  removes a stale marker before drawing.
+- Edge draw-in waits for its destination node (`edgeStart >= nodeStart[target] − EDGE_DRAW`),
+  so an arrowhead is not stamped at empty space for most of a second.
+- A 2-node cycle (`A -> B -> A`, now reachable thanks to chain syntax) classifies as `ring`
+  instead of a 9-column layered fallback. Malformed arrow runs anywhere on a line (`A -> B
+  ---> C`, `A ==> B`, `A ->> B`) reject the whole line, while the same punctuation inside a
+  label remains literal. Identical repeated edges are deduped, and degree / chain recognition
+  counts distinct neighbours so duplicate lines or a second label cannot fake a radial hub or
+  hide a folded chain.
+
 ## [0.8.0] - 2026-12-16
 
 ### Changed

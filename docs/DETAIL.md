@@ -35,7 +35,7 @@ AGENTS.md「多元表达」  判据：什么形状 → 什么形态、组合与�
 ```
 可用表达形态（插件实时开关；不在列表 = 已关闭，走其回退）：
 - 对比矩阵：```matrix 里写 `dims: A | B | C` …；关闭时用 markdown 四块表
-- 流程图：```flow 里写 `A -> B | 标签` …，可加 `loop` / `once` / `static`；关闭时用有序列表
+- 流程图：```flow 里写 `A -> B | 标签`，一行可连续 `A -> B -> C | 标签`（标签只贴最后一条边）…，可加 `loop` / `once` / `static`；关闭时用有序列表
 - 对比图：```compare 里写 `before: <绝对路径> | <caption>` 和 `after: <绝对路径> | <caption>`；关闭时用两张 markdown 图 + 一行结论
 …
 ```
@@ -44,16 +44,19 @@ AGENTS.md「多元表达」  判据：什么形状 → 什么形态、组合与�
 
 - `matrix`：`dims: A | B | C` + `候选: 值 | 值 | 值` + 可选 `verdict:` / `reverse:`；dims 2–5、候选 2–5、格子数须相等，否则回退代码块。
 - 矩阵列宽由内容决定：原生 `<table>` + `table-layout: auto`，短列（优先级、行名）按内容收窄，长列获得余量；每列用响应式 `clamp()` 最小宽度保底，窄屏仍完整换行；列头与行名使用 `th scope`，窄屏不产生横向滚动。
-- `flow`：`A -> B | 标签`，`-->` 虚线，`&`/`,`/`+`/`、` 一对多；节点可写 `网关(入口)` 加标记；首行可加 `loop`/`once`/`static` 控制动效。
+- `flow`：`A -> B | 标签`，也支持一行连续多跳 `A -> B -> C | 标签`；`-->` 虚线，`&`/`,`/`+`/`、` 一对多（中间段亦可分叉）；行末标签只贴最后一条边，标签文字先切分、可再含箭头 / 冒号 / 竖线；括号标记（如 `计划与校验(预览=提交)`）内部可含箭头、冒号、逗号；节点按名字合并身份，首行可加 `loop`/`once`/`static` 控制动效。完整语法见 `docs/FLOW.md`。
 - `compare`：`before: <绝对路径> | <caption>` + `after: <绝对路径> | <caption>`，缺一边或非绝对路径回退代码块；`screenshot` skill 的 `scripts/compare_sheet.py` 校验同宽、复制到 outbox 并输出 fence。
 
 ## 流程结构（自动选择）
 
-- 判据在 `classifyFlow`：环 → `ring`；出度 ≥4 → `radial`；单链且 n>5 → `folded`；有分支且入度 ≤1 → `tree`；否则 `layered`。
+- 判据在 `classifyFlow`：环 → `ring`；所有边都从同一节点出发且出度 ≥4（纯星形）→ `radial`；单链且 n>5 → `folded`；有分支且入度 ≤1 → `tree`；否则 `layered`。带非枢纽弦的星形不进 `radial`，避免直边穿过枢纽。
+- `layered` 在 4–6 列时折成上下两段（4→3+1、5→3+2、6→3+3；7–8→4+4），不再是一条长行；相同图改变输入行顺序仍得到同一布局（列内按 hard/want/name 排序）。`kind` 仍是 `layered`，徽标不变。
 - 每种布局返回统一的 `{ kind, W, H, pos, edges, order }`；`edges[i].d` 是完整 path，动效只认 path，所以加结构不用改动效。
-- 跨列跳边（`|Δdepth| > 1`）在 `layered` 里向下拱 52px，否则会被中间节点挡住；标签画在节点之上。
-- 节点名/标记与边标签按宽度换行，节点框按全图最长内容统一增高；边标签宽度限制在列间距内并带背景描边，交叉边的标签沿边错开，不再压住节点文字或彼此重叠。
-- 高图保持自然高度：SVG 不再设 320px 高度上限，仍按 `maxWidth: W` 适配；外层视口 `maxHeight: 420` + `overflowY: auto`，溢出时显示渐隐与「向下滚动查看全部」提示，滚到底后隐藏；视口 `tabIndex=0` 且 `role=region`，可用键盘滚动。宽图仍按宽度适配。
+- 段内对齐：每列节点的行由上下游决定（跨段源在段底行、跨段目标在段顶行，意图沿段内边双向传播）；同一行保持直边，不再因单节点列各自垂直居中而出现无谓 S 弯。
+- 边路由（不会穿过非端点节点）：同段跨列优先走段顶留白通道；目标或源上方被挡时，从被挡端的列间空隙进出；两端都被挡时走全图下方、列间空隙的通道并撑高画布。跨段默认用段间空白的 cubic（上一段底边中心 → 下一段顶边中心），源不在段底 / 目标不在段顶或 cubic 会碰到节点时，改走列间空白 + 段间空白的侧边通道。5 列例子的 W 从 1042 降到 618，SVG 在 676px 内容宽度下 1:1 渲染，13px 字号不再缩成 8.4px。
+- 节点名/标记与边标签按宽度换行；贪心换行后做 CJK 孤字回收（如 `长卷 / 篇幕 /` + `章级点图`），节点框按全图最长内容统一增高。
+- 边标签按法向偏移放在边的侧面，优先避让所有节点、已放标签、所有边路径样本与箭头头部；常规候选耗尽后按 8px 网格扫描空白画布，取离本边最近的零冲突空位；只有整张画布都找不到空位时才选冲突代价最小的候选。标签最后绘制，光点在节点之下；描边 halo 只是兜底，不再承担排版的遮蔽职责。`ring` 的标签锚点用真实曲线中点（不再用控制点），`ring` / `radial` 的边裁到源/目标框边界，箭头不被节点盖住。
+- 高图保持自然高度：SVG 不再设 320px 高度上限，仍按 `maxWidth: W` 适配；外层视口 `maxHeight: 420` + `overflowY: auto`，溢出时显示渐隐与「向下滚动查看全部」提示，滚到底后隐藏；视口 `tabIndex=0` 且 `role=region`，可用键盘滚动。4–6 列宽图经两段布局保持 618 宽、1:1 字号；7–8 列为 830 宽（676px 下约 0.81 缩放），更多列尚无宽度保证。
 - 结构判定失败或返回 null（如 radial 的辐条 <3）一律回退 `layered`。
 - `checklist`：`title:` + `# 分组` + `- [x]/[~]/[!]/[-]/[ ] 条目`。
 - `labboard`：`# 列名` + `标题 | 说明`。
@@ -66,7 +69,9 @@ AGENTS.md「多元表达」  判据：什么形状 → 什么形态、组合与�
 ## 流程动效
 
 - 动画是 `t → 属性` 的纯函数（`applyFlowFrame`）：节点按拓扑序淡入，边按 `stroke-dashoffset` 画出，画完后光点沿边按 `PACKET_PERIOD` 循环。
+- 边的 `edgeStart` 同时不早于 `nodeStart[target] − EDGE_DRAW`，所以箭头完成时目标节点已经出现；`flowShapes` 顺序是 paths → dots → nodes → labels。
 - 箭头用 `marker-end`，**必须等描边画完再挂**——marker 不受 `stroke-dashoffset` 影响，提前挂会在终点抢跑。
+- 每张 FlowCard 生成独立 marker id（`ilab-arrow-<n>`）；`buildFlowHandles` 从已有 `marker-end` 或传入 id 取 marker，重画时先移除旧 marker（`marked` 初始化自 DOM），不沿用上一帧。
 - `streaming === true` 时退回 `children`（代码块），settle 后才挂动画，与 Chat 的 `math` 层同一契约。
 - 动效档位存在客户端 localStorage（`presentation-modes.motion.v1`，`off` / `once` / `auto`），不入 Host 状态文件；fence 后缀优先级更高。
 - `prefers-reduced-motion: reduce` 直接画终态；卡片离开视口时停止累计时间；循环时标题栏给暂停按钮（WCAG 2.2.2）。

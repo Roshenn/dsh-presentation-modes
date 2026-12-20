@@ -54,9 +54,8 @@ Long cell text and long candidate names wrap inside their columns; rows grow tal
 
 ````text
 ```flow
-提交 -> 评审 | 1 天
+提交 -> 评审 -> 合并 | 通过
 评审 --> 打回 | 失败
-评审 -> 合并 | 通过
 合并 -> 发布 & 通知
 ```
 ````
@@ -65,20 +64,39 @@ Drawing is animated: nodes fade in along the topological order, edges draw in af
 then a packet travels along each edge. Add `static`, `once` or `loop` to the fence line to
 override the plugin setting; `prefers-reduced-motion: reduce` renders the finished diagram.
 
-The layout is picked from the graph itself, with no keyword: a cycle becomes a ring, a node
-with four or more outgoing edges becomes a radial hub, a single chain longer than five hops
-folds into rows, a branching graph with no merges becomes a top-down tree, and everything
-else stays layered left-to-right. A node may carry a marker — `网关(入口)` paints 入口 as a
-caption under the name, and reserved words such as 入口 / 失败 / 完成 / 异步 also set the
-box tone.
+A line may contain a whole chain (`A -> B -> C | label`): every hop becomes an edge, and the
+trailing label belongs to the last hop (or to each edge of a final fan-out). The label is cut
+before arrows are parsed, so label text can contain `->`, `|` or `:`. Markers in parentheses,
+such as `计划与校验(预览=提交)`, may contain arrows, colons and commas; a marker is a caption
+and does not fork the node's identity. Target fan-out (`&`, `,`, `+`, `、`) also works in the
+middle of a chain. Self-loops are dropped, and malformed hops such as `--->` are ignored.
 
-Long node names, markers and edge labels wrap instead of being truncated. Node boxes grow
-vertically to fit the longest label, and edge labels stay inside the gap between columns.
-Labels on crossing edges are staggered along their edges so they stay readable.
+The layout is picked from the graph itself, with no keyword: a cycle becomes a ring, a pure
+hub-and-spoke star (every edge leaves one node, with four or more targets) becomes a radial
+hub, a single chain longer than five hops folds into rows, a branching graph with no merges
+becomes a top-down tree, and everything else stays layered. Layered graphs with 4–6 depth
+columns fold into two bands (3+1 / 3+2 / 3+3) instead of shrinking a five-column strip into
+8px text; cross-band edges run through the gap or the column gutters, and same-band skip
+edges use a top lane, a gutter beside a blocked end, or a lane below the boxes. Rows line up
+with their neighbours so a row stays straight until an edge actually has to move. A node may
+carry a marker — `网关(入口)` paints 入口 as a caption under the name, and reserved words such
+as 入口 / 失败 / 完成 / 异步 also set the box tone.
+
+Long node names, markers and edge labels wrap instead of being truncated, with a CJK orphan
+guard so the last line is not a single character. Node boxes grow vertically to fit the
+longest label. Edge labels sit beside their edge and try to stay clear of every node, other
+label, edge path and arrowhead; a dense graph falls back to the nearest free canvas slot,
+and only if none exists does the solver choose the least-overlapping candidate. The looping
+packet paints underneath nodes and labels, so the dot never covers text. Ring / radial
+arrowheads land on the target box boundary rather than underneath it.
 
 Tall diagrams keep their natural height instead of being squeezed into a 320px box: the card
 scrolls them inside a 420px viewport, with a bottom fade and a "向下滚动查看全部" hint that
-disappears at the end. Wide diagrams still fit the card width.
+disappears at the end. The reported five-column graph now renders at 618px wide and 1:1 text
+instead of being scaled to 0.65; 7–8 column layered graphs still use a 4+4 split (about 0.81
+scale at a 676px content width), and wider graphs do not yet have a legibility guarantee.
+The card header uses the readable `fence · flow` note, and every card owns a unique SVG
+arrow-marker id.
 
 Two buttons in the card header export it: **复制** rasterises the settled diagram to a 2x
 PNG, saves it to `~/.dsh/outbox/presentation-modes/`, and puts it on the OS clipboard
