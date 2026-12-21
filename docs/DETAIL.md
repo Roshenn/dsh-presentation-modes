@@ -74,7 +74,7 @@ AGENTS.md「多元表达」  判据：什么形状 → 什么形态、组合与�
 - 头部：`head('mindmap', 'MINDMAP · RIGHT' | 'MINDMAP · BOTH')`；右侧保留裸 key（沿用 0.10.1）；只有 1 个一级分支时即使设置 `both` 也显示 `RIGHT`。
 - 响应式与回退：外层 `role=region`、`tabIndex=0`、`overflowX:auto`；SVG `width:100%`、`maxWidth:W`、`minWidth:ceil(0.88W)`，窄容器横向滚动不把字缩小到 0.88 以下。自然宽度 > 1450、解析失败或开关关闭返回 `children`；Host 提示关闭时改用嵌套 Markdown 列表。
 - 设置面板：`META` 第六项（脑图，LAB）；`SAMPLES.mindmap` / `PREVIEW_FOR.mindmap` / `MiniThumb` 已接入预览；全局布局按钮与「流程图画法」同行级样式。
-- 复制：头部 `复制大纲` 用 `mindmapMarkdown` 生成 `# 根` + 缩进 `-` 列表并写剪贴板；`复制图片` 复用 `drawSvgToCtx` / `canvasToBlob` 与 Host 剪贴板路由，失败时退浏览器剪贴板、outbox 提示或下载。`inlineSvgForExport` 会把 `color(srgb …)` 归一为 `rgb()` 并移除内联 `fill` / `stroke`，避免脱离页面的 SVG 丢色。
+- 复制：头部 `复制大纲` 用 `mindmapOutline` 生成 Tab 缩进整棵纯文本并写剪贴板（根无缩进、每层一个 Tab、一行一个节点、无空行、无末尾换行；XMind 2021 可直接粘贴）；`复制图片` 复用 `drawSvgToCtx` / `canvasToBlob` 与 Host 剪贴板路由，失败时退浏览器剪贴板、outbox 提示或下载。`inlineSvgForExport` 会把 `color(srgb …)` 归一为 `rgb()` 并移除内联 `fill` / `stroke`，避免脱离页面的 SVG 丢色。
 
 ## 图片已剥离
 

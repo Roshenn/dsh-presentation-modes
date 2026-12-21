@@ -192,9 +192,11 @@ test('MindmapFence renders a real SVG and a horizontally scrollable region', () 
   assert.equal(nodeEls.filter((n) => n.props['data-side'] === 'center').length, 1);
   assert.equal(vnodeText(tree).includes('脑图模式 · 设计草案'), true);
   assert.deepEqual(Array.from(findVnodes(tree, (n) => n.type === 'button'), (n) => vnodeText(n)), ['复制大纲', '复制图片']);
-  const mdButton = findVnodes(tree, (n) => n.type === 'button' && vnodeText(n) === '复制大纲')[0];
-  assert.match(mdButton.props.title, /XMind/);
-  assert.match(mdButton.props.title, /可编辑/);
+  const outlineButton = findVnodes(tree, (n) => n.type === 'button' && vnodeText(n) === '复制大纲')[0];
+  assert.match(outlineButton.props.title, /Tab/);
+  assert.match(outlineButton.props.title, /XMind/);
+  assert.match(outlineButton.props.title, /整棵/);
+  assert.equal(outlineButton.props['aria-label'].includes('Tab'), true);
   const pngButton = findVnodes(tree, (n) => n.type === 'button' && vnodeText(n) === '复制图片')[0];
   assert.match(pngButton.props.title, /PNG/);
 
@@ -207,18 +209,35 @@ test('MindmapFence renders a real SVG and a horizontally scrollable region', () 
   api.setMindmapLayout('right');
 });
 
-test('mindmapMarkdown serialises the outline as XMind-ready Markdown', () => {
+test('mindmapOutline serialises the whole tree as tab-indented XMind plain text', () => {
   const root = api.parseMindmap('根\n  分支 A\n    子项 1\n    子项 2\n  分支 B');
-  assert.equal(api.mindmapMarkdown(root), [
-    '# 根',
-    '- 分支 A',
-    '  - 子项 1',
-    '  - 子项 2',
-    '- 分支 B',
+  assert.equal(api.mindmapOutline(root), [
+    '根',
+    '\t分支 A',
+    '\t\t子项 1',
+    '\t\t子项 2',
+    '\t分支 B',
   ].join('\n'));
-  assert.equal(api.mindmapMarkdown(null), '');
-  assert.equal(api.mindmapMarkdown(api.parseMindmap(SAMPLE)).split('\n')[0], '# 脑图模式 · 设计草案');
-  assert.equal(api.mindmapMarkdown(api.parseMindmap(SAMPLE)).split('\n').length, 22);
+  assert.equal(api.mindmapOutline(null), '');
+  const outline = api.mindmapOutline(api.parseMindmap(SAMPLE));
+  const lines = outline.split('\n');
+  assert.equal(lines[0], '脑图模式 · 设计草案');
+  assert.equal(lines[1], '\t输入');
+  assert.equal(lines[2], '\t\t缩进大纲');
+  assert.equal(lines[8], '\t\t\t两侧总高度接近');
+  assert.equal(lines.length, 22);
+  assert.equal(lines.every((line) => line.trim().length > 0), true);
+  assert.equal(outline.startsWith('\n'), false);
+  assert.equal(outline.endsWith('\n'), false);
+  assert.equal(outline.includes('\r'), false);
+  assert.equal(lines.some((line) => /^\s*[-*#]/.test(line)), false);
+  assert.equal(lines.filter((line) => /^\t* /.test(line)).length, 0);
+});
+
+test('mindmapOutline normalises tabs and newlines inside a label to spaces', () => {
+  const root = api.parseMindmap('根\n  分支 A\n    子项 1\n  分支 B');
+  root.children[0].text = '分\t支\nA';
+  assert.equal(api.mindmapOutline(root), '根\n\t分 支 A\n\t\t子项 1\n\t分支 B');
 });
 
 test('svgExportColor normalises Chromium color(srgb) values for standalone PNG export', () => {

@@ -55,11 +55,14 @@
 
 ## 复制
 
-- **复制大纲**：`mindmapMarkdown(root)` 把当前树写成 XMind 可识别的 Markdown：第一行
-  `# 根`，子节点用 `-` 列表按层级缩进。点击后依次尝试
+- **复制大纲**：`mindmapOutline(root)` 把整棵树写成 Tab 缩进纯文本：根无缩进，子节点每深
+  一层一个 `\t`；一行一个节点，无 Markdown 标记、无空行、无末尾换行。点击后依次尝试
   `navigator.clipboard.writeText` 与 `textarea + execCommand('copy')`，按钮短暂显示
-  「已复制」。在 XMind 桌面/网页版把文本粘到画布，会变成可编辑主题；官方规则见
-  [Markdown to Mind Map](https://xmind.com/user-guide/markdown-to-mind-map)。
+  「已复制」。XMind 2021 实测：把这段纯文本粘到画布或 Outliner，会变成可编辑主题。不要
+  用 `#` / `-` Markdown 语法：XMind 2021 会把它们当纯文本，原样显示并把所有行串成子主题链。
+- **空行排查**：Outliner 里若出现空 root / 空 bullet，先检查目标文件里是否已有空 root 或
+  空子主题；复制内容不含空行，末尾也没有换行。整棵大纲含根，粘贴到当前选中主题或空 root
+  下会成为一个子主题；先删掉目标里的空主题再粘。
 - **复制图片**：把当前布局的 SVG 按 `min(2, 1800 / W)` 倍渲成 PNG。先走
   `POST api/presentation-modes/clipboard`（Desktop 由 Electron 写系统剪贴板，并在
   `~/.dsh/outbox/presentation-modes/` 留一份），再尝试浏览器 `ClipboardItem`，再退回
@@ -71,5 +74,5 @@
 ## 范围
 
 展示是静态只读 SVG：不做折叠、缩放、拖拽、节点编辑、XMind 文件导入或原生 `.xmind` 导出。
-已提供「复制大纲」（XMind 可编辑主题）与「复制图片」（PNG）；它只借用 XMind 的视觉语言
-（居中/单侧、分支色、曲线），不是 `.xmind` 兼容实现。
+已提供「复制大纲」（Tab 缩进整棵纯文本，XMind 2021 可直接粘贴）与「复制图片」（PNG）；
+它只借用 XMind 的视觉语言（居中/单侧、分支色、曲线），不是 `.xmind` 兼容实现。

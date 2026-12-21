@@ -4,6 +4,18 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.12.1] - 2026-12-21
+
+### Fixed
+
+- **Copy outline now writes a tab-indented plain-text tree** (root included, one tab per depth,
+  one line per node, no blank lines and no trailing newline) instead of Markdown. XMind 2021
+  treats pasted Markdown as plain text, keeping `#` / `-` and chaining every line under the
+  previous one; the tab outline is pasted as the intended hierarchy in both the map and Outliner.
+- Docs explain that empty rows seen in XMind's Outliner come from an existing empty root or empty
+  child topic in the target map, not from the clipboard payload. Clear those target topics before
+  pasting; the full outline is attached below the current topic.
+
 ## [0.12.0] - 2026-12-21
 
 ### Added
