@@ -290,6 +290,7 @@ The plugin's page in **Plugins** has one switch per mode. Switches apply immedia
 - The Host regenerates the prompt block on every assembly: enabled modes are listed with their syntax and their fallback; disabled ones disappear from the list, so the model stops believing it may use them.
 - The Client hides a renderer when its switch is off; the fence then falls back to the plain code block (or to the documented fallback).
 - Everything is on by default.
+- All six modes are first-class. The settings page has no maturity badges or graduation counts; Compare and Mind map are regular modes, and the checklist card badge is `CHECKLIST`.
 
 The same page also has the global **Mind map layout** setting: `Single-sided, right` (default) or
 `Two-sided, balanced`. It applies immediately, lives in client-side `localStorage`, and has no

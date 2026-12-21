@@ -62,7 +62,7 @@ AGENTS.md「多元表达」  判据：什么形状 → 什么形态、组合与�
 - 边标签按法向偏移放在边的侧面，优先避让所有节点、已放标签、所有边路径样本与箭头头部；常规候选耗尽后按 8px 网格扫描空白画布，取离本边最近的零冲突空位；只有整张画布都找不到空位时才选冲突代价最小的候选。标签最后绘制，光点在节点之下；描边 halo 只是兜底，不再承担排版的遮蔽职责。`ring` 的标签锚点用真实曲线中点（不再用控制点），`ring` / `radial` 的边裁到源/目标框边界，箭头不被节点盖住。
 - 高图保持自然高度：SVG 不再设 320px 高度上限，仍按 `maxWidth: W` 适配；外层视口 `maxHeight: 420` + `overflowY: auto`，溢出时显示渐隐与「向下滚动查看全部」提示，滚到底后隐藏；视口 `tabIndex=0` 且 `role=region`，可用键盘滚动。4–6 列宽图经两段布局保持 618 宽、1:1 字号；7–8 列为 830 宽（676px 下约 0.81 缩放），更多列尚无宽度保证。
 - 结构判定失败或返回 null（如 radial 的辐条 <3）一律回退 `layered`。
-- `checklist`：`# 分组` + `- [x]/[~]/[!]/[-]/[ ] 条目`；卡片标题栏只显示 `LAB` 与完成进度，不显示标题。
+- `checklist`：`# 分组` + `- [x]/[~]/[!]/[-]/[ ] 条目`；卡片标题栏只显示 `CHECKLIST` 与完成进度，不显示标题。
 - `labboard`：`# 列名` + `标题 | 说明`。
 - `compare` 渲染：Client 用 `api/file?path=`（DSH 已用于 Markdown 本地图片）加载两图；上下堆叠，红 `#b42318` BEFORE / 绿 `#067647` AFTER 标题条；图片宽度差 >1px 时显示警告，加载失败时显示路径。`streaming` 或关闭时退回 `children`。
 
@@ -73,7 +73,7 @@ AGENTS.md「多元表达」  判据：什么形状 → 什么形态、组合与�
 - 视觉：根节点 `T.brand` 实心填充、`T.bg` 文字和轻阴影；一级分支用分支色与 `T.bg` / `T.line` 做 `color-mix` 胶囊；二三级是文字 + 彩色下划线；连接线用分支色，线宽 2 / 1.8 / 1.55。6 个分支色按一级分支顺序循环，后代继承。
 - 头部：`head('mindmap', 'MINDMAP · RIGHT' | 'MINDMAP · BOTH')`；右侧保留裸 key（沿用 0.10.1）；只有 1 个一级分支时即使设置 `both` 也显示 `RIGHT`。
 - 响应式与回退：外层 `role=region`、`tabIndex=0`、`overflowX:auto`；SVG `width:100%`、`maxWidth:W`、`minWidth:ceil(0.88W)`，窄容器横向滚动不把字缩小到 0.88 以下。自然宽度 > 1450、解析失败或开关关闭返回 `children`；Host 提示关闭时改用嵌套 Markdown 列表。
-- 设置面板：`META` 第六项（脑图，LAB）；`SAMPLES.mindmap` / `PREVIEW_FOR.mindmap` / `MiniThumb` 已接入预览；全局布局按钮与「流程图画法」同行级样式。
+- 设置面板：`META` 第六项（脑图）；六项均为正式形态，设置页不再显示「转正 / LAB」状态徽标，汇总只报开启数量（`N / 6 个交互方式开启`）；`SAMPLES.mindmap` / `PREVIEW_FOR.mindmap` / `MiniThumb` 已接入预览；全局布局按钮与「流程图画法」同行级样式。
 - 复制：头部 `复制大纲` 用 `mindmapOutline` 生成 Tab 缩进整棵纯文本并写剪贴板（根无缩进、每层一个 Tab、一行一个节点、无空行、无末尾换行；XMind 2021 可直接粘贴）；`复制图片` 复用 `drawSvgToCtx` / `canvasToBlob` 与 Host 剪贴板路由，失败时退浏览器剪贴板、outbox 提示或下载。`inlineSvgForExport` 会把 `color(srgb …)` 归一为 `rgb()` 并移除内联 `fill` / `stroke`，避免脱离页面的 SVG 丢色。
 
 ## 图片已剥离

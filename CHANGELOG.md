@@ -4,6 +4,18 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.13.0] - 2026-12-21
+
+### Changed
+
+- Remove the **转正 / LAB** maturity badges from the plugin settings. All six modes are now
+  presented as first-class features: each row has only its name, description and switch, and the
+  settings summary reports just `N / 6 个交互方式开启` (no graduation count). `META.graduated`
+  and its summary logic are gone; Compare and Mind map no longer carry a `LAB` badge.
+- The checklist card header badge changes from `LAB` to `CHECKLIST`, matching the other card
+  badges (`MATRIX`, `FLOW`, `BOARD`, `COMPARE`, `MINDMAP`). Docs and the settings/checklist
+  screenshots are updated.
+
 ## [0.12.1] - 2026-12-21
 
 ### Fixed

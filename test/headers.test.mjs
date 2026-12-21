@@ -57,7 +57,7 @@ test('card headers show bare keys and omit the removed Chinese titles', () => {
   assert.match(flow, /^FLOW · [A-Z]+flow/);
   assert.ok(!flow.includes('fence'));
   assert.ok(!flow.includes('流程图'));
-  assert.equal(checklist, 'LAB1/2');
+  assert.equal(checklist, 'CHECKLIST1/2');
   assert.equal(board, 'BOARDlabboard');
   assert.equal(compare, 'COMPAREcompare');
   assert.equal(mindmap, 'MINDMAP · RIGHTmindmap复制大纲复制图片');
