@@ -4,6 +4,15 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.10.0] - 2026-12-21
+
+### Changed
+
+- **Card headers**: removed the title text from all five presentation cards. A header now shows
+  only its badge (`MATRIX`, `FLOW · …`, `LAB`, `BOARD`, `COMPARE`), the `fence · …` note or
+  checklist progress, and any action buttons. The fixed Chinese titles and the checklist
+  `title:` line are no longer rendered; the checklist docs and examples were updated to match.
+
 ## [0.9.0] - 2026-12-20
 
 ### Added

@@ -2,7 +2,7 @@
    parse/layout/render code. The only source transform exposes private functions
    on a test-only key; the production export shape is unchanged. */
 import { readFileSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, URL as NodeURL } from 'node:url';
 import { dirname, join } from 'node:path';
 import vm from 'node:vm';
 
@@ -16,6 +16,7 @@ const TEST_NAMES = [
   'arrowDefs',
   'wrapText', 'wrapTokens', 'textWidth', 'charWidth', 'bezierPoint', 'quadPoint',
   'NW', 'NODE_MIN_H', 'GX', 'GY', 'PAD', 'LABEL_FONT', 'LABEL_LINE',
+  'FlowLayer', 'MatrixFence', 'BoardFence', 'ChecklistFence', 'CompareFence',
 ];
 
 function makeReact() {
@@ -32,8 +33,12 @@ function makeReact() {
   };
 }
 
+class TestURL extends NodeURL {}
+TestURL.createObjectURL = () => '';
+TestURL.revokeObjectURL = () => {};
+
 export function loadFlowClient() {
-  let source = readFileSync(SOURCE, 'utf8');
+  let source = readFileSync(SOURCE, 'utf8').replace(/\r\n/g, '\n');
   const marker = "    return {\n      inject: ['slots'],";
   if (!source.includes(marker)) throw new Error('client export marker not found');
   source = source.replace(marker, `    return {\n      __flowTest: { ${TEST_NAMES.join(', ')} },\n      inject: ['slots'],`);
@@ -47,9 +52,9 @@ export function loadFlowClient() {
     fetch: () => Promise.resolve({ json: () => Promise.resolve({ ok: true, flags: {} }) }),
     requestAnimationFrame: () => 0,
     cancelAnimationFrame: () => {},
-    document: { createElement: () => ({}) },
+    document: { baseURI: 'http://localhost/', createElement: () => ({}) },
     navigator: {},
-    URL: { createObjectURL: () => '', revokeObjectURL: () => {} },
+    URL: TestURL,
     Blob: class Blob {},
     window: {
       __ModuleLoader__: { load(def) { factory = def.factory; } },

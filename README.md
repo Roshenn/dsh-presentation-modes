@@ -109,7 +109,6 @@ the animated version is a download.
 
 ````text
 ```checklist
-title: 上线前检查
 # 构建
 - [x] CI 通过
 - [~] 灰度环境验证

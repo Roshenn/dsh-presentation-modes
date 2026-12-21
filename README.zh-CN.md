@@ -96,7 +96,6 @@ macOS NSPasteboard），拿不到原生能力时依次退回浏览器剪贴板�
 
 ````text
 ```checklist
-title: 上线前检查
 # 构建
 - [x] CI 通过
 - [~] 灰度环境验证
