@@ -95,7 +95,7 @@ scrolls them inside a 420px viewport, with a bottom fade and a "向下滚动查�
 disappears at the end. The reported five-column graph now renders at 618px wide and 1:1 text
 instead of being scaled to 0.65; 7–8 column layered graphs still use a 4+4 split (about 0.81
 scale at a 676px content width), and wider graphs do not yet have a legibility guarantee.
-The card header uses the readable `fence · flow` note, and every card owns a unique SVG
+The card header's right-hand note is the bare `flow` key, and every card owns a unique SVG
 arrow-marker id.
 
 Two buttons in the card header export it: **复制** rasterises the settled diagram to a 2x

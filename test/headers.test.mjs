@@ -23,7 +23,7 @@ function headerText(component, props) {
   return vnodeText(header);
 }
 
-test('card headers omit the five removed Chinese titles', () => {
+test('card headers show bare keys and omit the removed Chinese titles', () => {
   const matrix = headerText('MatrixFence', {
     code: 'dims: 成本 | 风险\n方案 A: 低 | 中\n方案 B: 高 | 低',
   });
@@ -41,13 +41,14 @@ test('card headers omit the five removed Chinese titles', () => {
     force: true,
   });
 
-  assert.equal(matrix, 'MATRIXfence · matrix');
+  assert.equal(matrix, 'MATRIXmatrix');
   assert.ok(flow.startsWith('FLOW · '));
-  assert.ok(flow.includes('fence · flow'));
+  assert.match(flow, /^FLOW · [A-Z]+flow/);
+  assert.ok(!flow.includes('fence'));
   assert.ok(!flow.includes('流程图'));
   assert.equal(checklist, 'LAB1/2');
-  assert.equal(board, 'BOARDfence · labboard');
-  assert.equal(compare, 'COMPAREfence · compare');
+  assert.equal(board, 'BOARDlabboard');
+  assert.equal(compare, 'COMPAREcompare');
 
   for (const [name, text] of [
     ['matrix', matrix], ['flow', flow], ['checklist', checklist], ['board', board], ['compare', compare],
@@ -55,5 +56,6 @@ test('card headers omit the five removed Chinese titles', () => {
     for (const removed of ['对比矩阵', '流程图', '清单', '交付看板', '对比图', '旧清单标题']) {
       assert.ok(!text.includes(removed), name + ' header still shows ' + removed);
     }
+    assert.ok(!text.includes('fence'), name + ' header still shows the fence prefix');
   }
 });
