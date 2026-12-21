@@ -17,8 +17,8 @@ const TEST_NAMES = [
   'wrapText', 'wrapTokens', 'textWidth', 'charWidth', 'bezierPoint', 'quadPoint',
   'NW', 'NODE_MIN_H', 'GX', 'GY', 'PAD', 'LABEL_FONT', 'LABEL_LINE',
   'FlowLayer', 'MatrixFence', 'BoardFence', 'ChecklistFence', 'CompareFence',
-  'parseMindmap', 'layoutMindmap', 'MindmapFence', 'loadMindmapLayout', 'setMindmapLayout',
-  'setFlag', 'ConfigPanel',
+  'parseMindmap', 'layoutMindmap', 'mindmapMarkdown', 'MindmapFence', 'loadMindmapLayout', 'setMindmapLayout',
+  'setFlag', 'ConfigPanel', 'svgExportColor',
 ];
 
 function makeReact() {

@@ -60,8 +60,8 @@ test('card headers show bare keys and omit the removed Chinese titles', () => {
   assert.equal(checklist, 'LAB1/2');
   assert.equal(board, 'BOARDlabboard');
   assert.equal(compare, 'COMPAREcompare');
-  assert.equal(mindmap, 'MINDMAP · RIGHTmindmap');
-  assert.equal(mindmapBoth, 'MINDMAP · BOTHmindmap');
+  assert.equal(mindmap, 'MINDMAP · RIGHTmindmap复制大纲复制图片');
+  assert.equal(mindmapBoth, 'MINDMAP · BOTHmindmap复制大纲复制图片');
 
   for (const [name, text] of [
     ['matrix', matrix], ['flow', flow], ['checklist', checklist], ['board', board], ['compare', compare],

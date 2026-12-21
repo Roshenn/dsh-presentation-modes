@@ -124,6 +124,12 @@ macOS NSPasteboard），拿不到原生能力时依次退回浏览器剪贴板�
 客户端退回原始 fence，Host 提示改用嵌套 Markdown 列表。
 完整语法与布局说明见 [docs/MINDMAP.md](./docs/MINDMAP.md)。
 
+裸 key `mindmap` 左侧有两个操作：**复制大纲**把树写成 XMind 可识别的 Markdown（第一行
+`# 根`，子节点用缩进 `-` 列表），点击后写剪贴板；粘进 XMind 画布即成可编辑主题。
+**复制图片**把当前布局的 SVG 渲成 PNG，复用 flow 的原生剪贴板链路（并保留浏览器剪贴板与
+下载回退）。图片粘进 XMind 只是图片；可编辑走大纲。XMind 的粘贴/导入规则见
+[Markdown to Mind Map](https://xmind.com/user-guide/markdown-to-mind-map)。
+
 ### 清单
 
 ````text

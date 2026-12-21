@@ -142,6 +142,13 @@ than shrinking the map below 88% scale; a natural width over 1450px falls back. 
 keeps the raw fence on the Client and tells the Host prompt to use a nested Markdown list.
 Full syntax and layout notes: [docs/MINDMAP.md](./docs/MINDMAP.md).
 
+Two actions sit beside the bare `mindmap` key. **复制大纲** copies an XMind-ready Markdown outline
+(`# root` plus nested `-` items) to the clipboard; paste it directly onto an XMind canvas to get
+editable topics. **复制图片** copies the current SVG-rendered map as a PNG through the same native
+clipboard path as flow, with browser-clipboard and download fallbacks. The PNG is an image only;
+the outline is the editable route. XMind's paste/import rules are documented in
+[Markdown to Mind Map](https://xmind.com/user-guide/markdown-to-mind-map).
+
 ### Checklist
 
 ````text

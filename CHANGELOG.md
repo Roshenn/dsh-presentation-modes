@@ -4,6 +4,19 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.12.0] - 2026-12-21
+
+### Added
+
+- **Mind map copy actions**: the card header now has **复制大纲** and **复制图片** buttons.
+  Copy outline converts the tree to XMind-ready Markdown (`#` central topic plus nested `-` items)
+  and writes it to the clipboard, so pasting into XMind yields editable topics. Copy image
+  rasterises the current SVG to PNG through the existing Host clipboard route (native Electron
+  clipboard plus outbox), with browser-clipboard and download fallbacks.
+- SVG export now normalises Chromium's `color(srgb …)` computed colours to `rgb()` and drops
+  unresolved inline fill/stroke declarations from cloned nodes, so exported mind maps keep their
+  branch colours instead of turning the capsules black.
+
 ## [0.11.0] - 2026-12-21
 
 ### Added

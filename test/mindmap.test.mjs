@@ -191,6 +191,12 @@ test('MindmapFence renders a real SVG and a horizontally scrollable region', () 
   assert.equal(nodeEls.filter((n) => n.props['data-side'] === 'right').length, 21);
   assert.equal(nodeEls.filter((n) => n.props['data-side'] === 'center').length, 1);
   assert.equal(vnodeText(tree).includes('脑图模式 · 设计草案'), true);
+  assert.deepEqual(Array.from(findVnodes(tree, (n) => n.type === 'button'), (n) => vnodeText(n)), ['复制大纲', '复制图片']);
+  const mdButton = findVnodes(tree, (n) => n.type === 'button' && vnodeText(n) === '复制大纲')[0];
+  assert.match(mdButton.props.title, /XMind/);
+  assert.match(mdButton.props.title, /可编辑/);
+  const pngButton = findVnodes(tree, (n) => n.type === 'button' && vnodeText(n) === '复制图片')[0];
+  assert.match(pngButton.props.title, /PNG/);
 
   api.setMindmapLayout('both');
   const both = api.MindmapFence({ code: SAMPLE, force: true, children: 'RAW' });
@@ -199,6 +205,27 @@ test('MindmapFence renders a real SVG and a horizontally scrollable region', () 
   assert.equal(bothNodes.filter((n) => n.props['data-side'] === 'right').length, 10);
   assert.equal(bothNodes.filter((n) => n.props['data-side'] === 'center').length, 1);
   api.setMindmapLayout('right');
+});
+
+test('mindmapMarkdown serialises the outline as XMind-ready Markdown', () => {
+  const root = api.parseMindmap('根\n  分支 A\n    子项 1\n    子项 2\n  分支 B');
+  assert.equal(api.mindmapMarkdown(root), [
+    '# 根',
+    '- 分支 A',
+    '  - 子项 1',
+    '  - 子项 2',
+    '- 分支 B',
+  ].join('\n'));
+  assert.equal(api.mindmapMarkdown(null), '');
+  assert.equal(api.mindmapMarkdown(api.parseMindmap(SAMPLE)).split('\n')[0], '# 脑图模式 · 设计草案');
+  assert.equal(api.mindmapMarkdown(api.parseMindmap(SAMPLE)).split('\n').length, 22);
+});
+
+test('svgExportColor normalises Chromium color(srgb) values for standalone PNG export', () => {
+  assert.equal(api.svgExportColor('color(srgb 0.912431 0.941765 0.981451)'), 'rgb(233, 240, 250)');
+  assert.equal(api.svgExportColor('color(srgb 0.5 0.25 1 / 0.5)'), 'rgba(128, 64, 255, 0.5)');
+  assert.equal(api.svgExportColor('rgb(1, 2, 3)'), 'rgb(1, 2, 3)');
+  assert.equal(api.svgExportColor('none'), 'none');
 });
 
 test('MindmapFence falls back on invalid, too-wide, and disabled cases', () => {

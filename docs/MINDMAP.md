@@ -53,6 +53,23 @@
 - 畸形、超限或自然宽度超过 1450px 时同样返回原始 fence。预览弹层使用短样例，不受宽度回退影响。
 - 预览：插件页脑图行可打开 `SAMPLES.mindmap`；缩略图展示单侧向右的结构。
 
+## 复制
+
+- **复制大纲**：`mindmapMarkdown(root)` 把当前树写成 XMind 可识别的 Markdown：第一行
+  `# 根`，子节点用 `-` 列表按层级缩进。点击后依次尝试
+  `navigator.clipboard.writeText` 与 `textarea + execCommand('copy')`，按钮短暂显示
+  「已复制」。在 XMind 桌面/网页版把文本粘到画布，会变成可编辑主题；官方规则见
+  [Markdown to Mind Map](https://xmind.com/user-guide/markdown-to-mind-map)。
+- **复制图片**：把当前布局的 SVG 按 `min(2, 1800 / W)` 倍渲成 PNG。先走
+  `POST api/presentation-modes/clipboard`（Desktop 由 Electron 写系统剪贴板，并在
+  `~/.dsh/outbox/presentation-modes/` 留一份），再尝试浏览器 `ClipboardItem`，再退回
+  outbox 提示或下载 `mindmap.png`。图片粘进 XMind 只能作为图片，不能编辑节点。
+- 两种复制都来自同一棵树；图片使用当前「脑图布局」，大纲与布局无关。
+- SVG 转 PNG 时会把 Chromium 的 `color(srgb …)` 转回 `rgb()`，并移除克隆节点上未解析的
+  内联 `fill` / `stroke`，否则脱离页面的 SVG 会把分支配色画成黑色。
+
 ## 范围
 
-首版是静态只读 SVG：不做折叠、缩放、拖拽、节点编辑、XMind 文件导入或图片导出。它只借用 XMind 的视觉语言（居中/单侧、分支色、曲线），不是 `.xmind` 兼容实现。
+展示是静态只读 SVG：不做折叠、缩放、拖拽、节点编辑、XMind 文件导入或原生 `.xmind` 导出。
+已提供「复制大纲」（XMind 可编辑主题）与「复制图片」（PNG）；它只借用 XMind 的视觉语言
+（居中/单侧、分支色、曲线），不是 `.xmind` 兼容实现。
