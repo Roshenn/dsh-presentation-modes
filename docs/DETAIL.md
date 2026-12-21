@@ -19,6 +19,7 @@ AGENTS.md「多元表达」  判据：什么形状 → 什么形态、组合与�
 | --- | --- | --- |
 | 对比矩阵 | fence `matrix` | 开 |
 | 流程图 | fence `flow`（draw-in + 沿边光点） | 开 |
+| 脑图 | fence `mindmap`（单侧向右默认 / 双侧平衡可切） | 开 |
 | 看板 | fence `labboard` | 开 |
 | 清单 | fence `checklist` | 开 |
 | 对比图 | fence `compare`（引用 before/after 截图） | 开 |
@@ -27,6 +28,7 @@ AGENTS.md「多元表达」  判据：什么形状 → 什么形态、组合与�
 
 - 状态文件：`~/.dsh/storages/presentation-modes/enabled.json`（缺失=按上表默认）。
 - 面板：插件页「交互方式」，写文件并即时改客户端；Host 下一步生效。
+- 脑图布局：插件页全局设置（`right` 单侧向右 / 默认；`both` 双侧平衡），仅存客户端 `localStorage`（`presentation-modes.mindmap.layout.v1`），fence 内不写布局参数。
 - 工具门控：`ctx.tools.register(def, { when: () => enabled(key) })`——关闭后不进 schema。
 - fence 门控：客户端同源读 localStorage（从文件 hydrate），关闭后回退代码块。
 
@@ -36,6 +38,7 @@ AGENTS.md「多元表达」  判据：什么形状 → 什么形态、组合与�
 可用表达形态（插件实时开关；不在列表 = 已关闭，走其回退）：
 - 对比矩阵：```matrix 里写 `dims: A | B | C` …；关闭时用 markdown 四块表
 - 流程图：```flow 里写 `A -> B | 标签`，一行可连续 `A -> B -> C | 标签`（标签只贴最后一条边）…，可加 `loop` / `once` / `static`；关闭时用有序列表
+- 脑图：```mindmap 里写单根缩进大纲；布局由插件设置决定（默认单侧向右）；关闭时用嵌套列表
 - 对比图：```compare 里写 `before: <绝对路径> | <caption>` 和 `after: <绝对路径> | <caption>`；关闭时用两张 markdown 图 + 一行结论
 …
 ```
@@ -46,6 +49,7 @@ AGENTS.md「多元表达」  判据：什么形状 → 什么形态、组合与�
 - 矩阵列宽由内容决定：原生 `<table>` + `table-layout: auto`，短列（优先级、行名）按内容收窄，长列获得余量；每列用响应式 `clamp()` 最小宽度保底，窄屏仍完整换行；列头与行名使用 `th scope`，窄屏不产生横向滚动。
 - `flow`：`A -> B | 标签`，也支持一行连续多跳 `A -> B -> C | 标签`；`-->` 虚线，`&`/`,`/`+`/`、` 一对多（中间段亦可分叉）；行末标签只贴最后一条边，标签文字先切分、可再含箭头 / 冒号 / 竖线；括号标记（如 `计划与校验(预览=提交)`）内部可含箭头、冒号、逗号；节点按名字合并身份，首行可加 `loop`/`once`/`static` 控制动效。完整语法见 `docs/FLOW.md`。
 - `compare`：`before: <绝对路径> | <caption>` + `after: <绝对路径> | <caption>`，缺一边或非绝对路径回退代码块；`screenshot` skill 的 `scripts/compare_sheet.py` 校验同宽、复制到 outbox 并输出 fence。
+- `mindmap`：单根缩进大纲；空格或 Tab 缩进，`- ` / `* ` 可省；上限 1 根、8 个一级分支、30 节点、深度 3；详细语法与布局见 `docs/MINDMAP.md`。
 
 ## 流程结构（自动选择）
 
@@ -62,9 +66,18 @@ AGENTS.md「多元表达」  判据：什么形状 → 什么形态、组合与�
 - `labboard`：`# 列名` + `标题 | 说明`。
 - `compare` 渲染：Client 用 `api/file?path=`（DSH 已用于 Markdown 本地图片）加载两图；上下堆叠，红 `#b42318` BEFORE / 绿 `#067647` AFTER 标题条；图片宽度差 >1px 时显示警告，加载失败时显示路径。`streaming` 或关闭时退回 `children`。
 
+## 脑图（mindmap）
+
+- 解析：`parseMindmap` 用栈规则把每行挂到最近更小缩进的节点；同缩进多根、缩进异常、超限都返回 `null`。`- ` / `* ` 项目符号可省，空行忽略。
+- 布局：`layoutMindmap(root, mode)` 先 `wrapText` 测宽并递归算 `blockH`。`right`（默认）把全部一级分支按原顺序向右展开；`both` 用 `mindmapBalanceSplit` 选使左右高度差最小的前缀/后缀切分，再每侧排成单侧 tidy tree。切换只来自插件页全局「脑图布局」，fence 不带参数。
+- 视觉：根节点 `T.brand` 实心填充、`T.bg` 文字和轻阴影；一级分支用分支色与 `T.bg` / `T.line` 做 `color-mix` 胶囊；二三级是文字 + 彩色下划线；连接线用分支色，线宽 2 / 1.8 / 1.55。6 个分支色按一级分支顺序循环，后代继承。
+- 头部：`head('mindmap', 'MINDMAP · RIGHT' | 'MINDMAP · BOTH')`；右侧保留裸 key（沿用 0.10.1）；只有 1 个一级分支时即使设置 `both` 也显示 `RIGHT`。
+- 响应式与回退：外层 `role=region`、`tabIndex=0`、`overflowX:auto`；SVG `width:100%`、`maxWidth:W`、`minWidth:ceil(0.88W)`，窄容器横向滚动不把字缩小到 0.88 以下。自然宽度 > 1450、解析失败或开关关闭返回 `children`；Host 提示关闭时改用嵌套 Markdown 列表。
+- 设置面板：`META` 第六项（脑图，LAB）；`SAMPLES.mindmap` / `PREVIEW_FOR.mindmap` / `MiniThumb` 已接入预览；全局布局按钮与「流程图画法」同行级样式。
+
 ## 图片已剥离
 
-知识卡不再是插件的一部分：出图统一走 `figure-gen` skill（drawio / GLM 手绘 / 手绘渲染器三种风格），产出用 `![](路径)` 内联。插件保留五种 fence 形态；其中 `compare` 只引用已有截图（截图由 `screenshot` skill 产出并校验），不负责截图或合成。
+知识卡不再是插件的一部分：出图统一走 `figure-gen` skill（drawio / GLM 手绘 / 手绘渲染器三种风格），产出用 `![](路径)` 内联。插件保留六种 fence 形态；其中 `compare` 只引用已有截图（截图由 `screenshot` skill 产出并校验），不负责截图或合成。
 
 ## 流程动效
 

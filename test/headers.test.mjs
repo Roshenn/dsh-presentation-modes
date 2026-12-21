@@ -40,6 +40,17 @@ test('card headers show bare keys and omit the removed Chinese titles', () => {
     code: 'before: C:\\tmp\\before.png | 改前\nafter: C:\\tmp\\after.png | 改后',
     force: true,
   });
+  api.setMindmapLayout('right');
+  const mindmap = headerText('MindmapFence', {
+    code: '脑图\n  输入\n    缩进大纲',
+    force: true,
+  });
+  api.setMindmapLayout('both');
+  const mindmapBoth = headerText('MindmapFence', {
+    code: '脑图\n  输入\n    缩进大纲\n  布局\n    双侧平衡',
+    force: true,
+  });
+  api.setMindmapLayout('right');
 
   assert.equal(matrix, 'MATRIXmatrix');
   assert.ok(flow.startsWith('FLOW · '));
@@ -49,11 +60,14 @@ test('card headers show bare keys and omit the removed Chinese titles', () => {
   assert.equal(checklist, 'LAB1/2');
   assert.equal(board, 'BOARDlabboard');
   assert.equal(compare, 'COMPAREcompare');
+  assert.equal(mindmap, 'MINDMAP · RIGHTmindmap');
+  assert.equal(mindmapBoth, 'MINDMAP · BOTHmindmap');
 
   for (const [name, text] of [
     ['matrix', matrix], ['flow', flow], ['checklist', checklist], ['board', board], ['compare', compare],
+    ['mindmap', mindmap], ['mindmap-both', mindmapBoth],
   ]) {
-    for (const removed of ['对比矩阵', '流程图', '清单', '交付看板', '对比图', '旧清单标题']) {
+    for (const removed of ['对比矩阵', '流程图', '清单', '交付看板', '对比图', '旧清单标题', '脑图']) {
       assert.ok(!text.includes(removed), name + ' header still shows ' + removed);
     }
     assert.ok(!text.includes('fence'), name + ' header still shows the fence prefix');

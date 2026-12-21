@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Conversation presentation modes",
-    "description": "Five ways to present inside a conversation: comparison matrix, flow diagram, checklist, board, and before/after compare. Each can be toggled; the toggle decides what the model is told it may use.",
+    "description": "Six ways to present inside a conversation: comparison matrix, flow diagram, mind map, checklist, board, and before/after compare. Each can be toggled; the toggle decides what the model is told it may use.",
     "detail": "docs/DETAIL.md"
   }
 }

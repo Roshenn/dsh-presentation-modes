@@ -4,6 +4,27 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.11.0] - 2026-12-21
+
+### Added
+
+- **Mind map mode** (`mindmap` fence): a single-root indented outline renders as a static SVG mind
+  map. `- ` / `* ` bullets are optional; the parser caps one root, eight first-level branches,
+  30 nodes and depth 3. Malformed or oversized input falls back to the raw fence. No new runtime
+  dependency, route or model call.
+- **Global mind map layout**: the plugin page has a "Mind map layout" setting — single-sided,
+  right-only (the default) or two-sided, balanced. It applies immediately and persists in
+  client-side `localStorage`; the fence carries no layout parameter. Headers show
+  `MINDMAP · RIGHT` / `MINDMAP · BOTH` plus the bare `mindmap` key.
+- The settings row includes a thumbnail and live preview. `docs/MINDMAP.md`,
+  `test/mindmap.test.mjs` and both READMEs cover syntax, limits, both layouts, fallbacks and the
+  global setting.
+
+### Changed
+
+- Mode metadata is now six across the Host prompt, Client catalog, locales, READMEs and the
+  global `AGENTS.md` presentation table. The new mode starts enabled by default.
+
 ## [0.10.1] - 2026-12-21
 
 ### Changed

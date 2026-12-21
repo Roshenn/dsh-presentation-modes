@@ -17,6 +17,8 @@ const TEST_NAMES = [
   'wrapText', 'wrapTokens', 'textWidth', 'charWidth', 'bezierPoint', 'quadPoint',
   'NW', 'NODE_MIN_H', 'GX', 'GY', 'PAD', 'LABEL_FONT', 'LABEL_LINE',
   'FlowLayer', 'MatrixFence', 'BoardFence', 'ChecklistFence', 'CompareFence',
+  'parseMindmap', 'layoutMindmap', 'MindmapFence', 'loadMindmapLayout', 'setMindmapLayout',
+  'setFlag', 'ConfigPanel',
 ];
 
 function makeReact() {
@@ -44,6 +46,7 @@ export function loadFlowClient() {
   source = source.replace(marker, `    return {\n      __flowTest: { ${TEST_NAMES.join(', ')} },\n      inject: ['slots'],`);
 
   let factory = null;
+  const storage = new Map();
   const sandbox = {
     console,
     setTimeout,
@@ -58,7 +61,11 @@ export function loadFlowClient() {
     Blob: class Blob {},
     window: {
       __ModuleLoader__: { load(def) { factory = def.factory; } },
-      localStorage: { getItem: () => null, setItem: () => {}, removeItem: () => {} },
+      localStorage: {
+        getItem: (key) => storage.has(String(key)) ? storage.get(String(key)) : null,
+        setItem: (key, value) => { storage.set(String(key), String(value)); },
+        removeItem: (key) => { storage.delete(String(key)); },
+      },
       addEventListener: () => {},
       removeEventListener: () => {},
       matchMedia: () => ({ matches: false, addEventListener: () => {}, removeEventListener: () => {} }),

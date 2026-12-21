@@ -16,10 +16,12 @@ test('client apply() registers all six slots without throwing', () => {
   };
   assert.doesNotThrow(() => api.apply(ctx));
   assert.deepEqual(registrations.map((r) => r.def.key), [
-    'matrix', 'flow', 'checklist', 'labboard', 'compare', 'dsh-presentation-modes',
+    'matrix', 'flow', 'checklist', 'labboard', 'compare', 'mindmap', 'dsh-presentation-modes',
   ]);
   assert.equal(registrations[1].def.name, 'conversation.chat.markdown.fence');
   assert.equal(typeof registrations[1].component, 'function');
+  assert.equal(registrations[5].def.name, 'conversation.chat.markdown.fence');
+  assert.equal(typeof registrations[5].component, 'function');
 });
 
 test('host apply() registers the enabled route, clipboard route and prompt section', async () => {

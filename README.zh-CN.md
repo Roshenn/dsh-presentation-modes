@@ -1,12 +1,12 @@
 # dsh-presentation-modes
 
-DeepSeek Harness（dsh）插件：五种会话内表达方式 —— 对比矩阵、流程图、清单、交付看板、对比图。模型选形状，插件把它渲染成组件，而不是一大段平铺文字。
+DeepSeek Harness（dsh）插件：六种会话内表达方式 —— 对比矩阵、流程图、脑图、清单、交付看板、对比图。模型选形状，插件把它渲染成组件，而不是一大段平铺文字。
 
 <p>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue?style=flat-square" alt="License"></a>
   <img src="https://img.shields.io/badge/dsh-%3E%3D0.3.0--rc.1-4B32C3?style=flat-square" alt="dsh engines">
   <img src="https://img.shields.io/badge/node-%3E%3D20-339933?style=flat-square&logo=node.js&logoColor=white" alt="Node.js">
-  <img src="https://img.shields.io/badge/modes-5-black?style=flat-square" alt="Modes">
+  <img src="https://img.shields.io/badge/modes-6-black?style=flat-square" alt="Modes">
 </p>
 
 [English](./README.md)
@@ -15,12 +15,13 @@ DeepSeek Harness（dsh）插件：五种会话内表达方式 —— 对比矩�
 
 一段长回答，如果内容本身是「几个候选项的对照」「几个环节的先后」「一批事项的状态」「几组横向归类」，最终往往只剩下散文和项目符号。读者要在脑子里重新搭结构，模型也要每轮用文字重复同一套结构。
 
-这个插件给模型五种可以用 fence 直接写出来的形状：Client 半把每个 fence 变成组件，Host 半在每次装配时告诉模型哪些形态开着、语法是什么。**整个渲染不调用模型**——四种形态用的就是回答里已有的文字，`compare` 额外渲染一对 before/after 截图。
+这个插件给模型六种可以用 fence 直接写出来的形状：Client 半把每个 fence 变成组件，Host 半在每次装配时告诉模型哪些形态开着、语法是什么。**整个渲染不调用模型**——五种形态用的就是回答里已有的文字，`compare` 额外渲染一对 before/after 截图。
 
 ## 截图
 
 ![对比矩阵](https://raw.githubusercontent.com/Roshenn/dsh-presentation-modes/main/assets/screenshots/matrix.png)
 ![流程图](https://raw.githubusercontent.com/Roshenn/dsh-presentation-modes/main/assets/screenshots/flow.png)
+![脑图](https://raw.githubusercontent.com/Roshenn/dsh-presentation-modes/main/assets/screenshots/mindmap.png)
 ![对比图](https://raw.githubusercontent.com/Roshenn/dsh-presentation-modes/main/assets/screenshots/compare.png)
 ![清单](https://raw.githubusercontent.com/Roshenn/dsh-presentation-modes/main/assets/screenshots/checklist.png)
 ![看板](https://raw.githubusercontent.com/Roshenn/dsh-presentation-modes/main/assets/screenshots/board-fence.png)
@@ -32,6 +33,7 @@ DeepSeek Harness（dsh）插件：五种会话内表达方式 —— 对比矩�
 | --- | --- | --- | --- |
 | 对比矩阵 | ` ```matrix ` | 候选 × 维度表 + 胜负条 + 反向条件 | markdown 四块表 |
 | 流程图 | ` ```flow ` | 方框与箭头，支持虚线与一对多；结构（树 / 环 / 径向 / 长链折叠 / 分层）按图形状自动选；边依次画出后由光点沿边循环 | 有序列表 |
+| 脑图 | ` ```mindmap ` | 缩进大纲渲染成静态 SVG 脑图；默认单侧向右，可在插件设置里切为双侧平衡 | 嵌套 Markdown 列表 |
 | 清单 | ` ```checklist ` | 分组条目 + 五态图标 + 进度条（只读） | `- [ ]` 列表 |
 | 看板 | ` ```labboard ` | 多列卡片 | 两列表格 |
 | 对比图 | ` ```compare ` | 两张截图上下堆叠：红色 BEFORE 标题条 + 图片，绿色 AFTER 标题条 + 图片 | 两张 markdown 图 + 一行结论 |
@@ -91,6 +93,36 @@ reverse: 若三个月内必须上线，改选现成
 `~/.dsh/outbox/presentation-modes/`，再由 Electron 写系统剪贴板（Windows CF_DIB /
 macOS NSPasteboard），拿不到原生能力时依次退回浏览器剪贴板、提示已存路径、下载
 `flow.png`。**动图**录一轮循环后下载 `flow.gif`。剪贴板只收静止 PNG，所以动图走下载。
+
+### 脑图
+
+````text
+```mindmap
+脑图模式 · 设计草案
+  输入
+    缩进大纲
+    项目符号可省
+  布局
+    单侧向右
+    双侧平衡
+  回退
+    嵌套列表
+```
+````
+
+第一行非空文本是根节点，更深的缩进取子节点；空格或 Tab 都行，`- ` / `* ` 项目符号可省。
+渲染上限为 1 个根、8 个一级分支、30 个节点、深度 3；畸形缩进或超限时回退原始代码块。
+
+布局是插件页里的全局设置，**fence 内不写布局参数**。「脑图布局」可选 *单侧向右*（默认）
+或 *双侧平衡*：单侧把根放在左侧、一级分支自上而下排到右侧；双侧把原顺序切成右侧前缀与
+左侧后缀，同时让两侧高度尽量接近。切换立即生效，保存在客户端 `localStorage`
+（`presentation-modes.mindmap.layout.v1`）。
+
+根节点用品牌色实心填充；一级分支是带分支色的浅底胶囊；更深节点是文字加彩色下划线。
+卡片头部显示 `MINDMAP · RIGHT` 或 `MINDMAP · BOTH`，右侧是裸 key `mindmap`。容器变窄时
+横向滚动而不把图缩到 88% 以下；自然宽度超过 1450px 则回退原始 fence。关闭该形态时，
+客户端退回原始 fence，Host 提示改用嵌套 Markdown 列表。
+完整语法与布局说明见 [docs/MINDMAP.md](./docs/MINDMAP.md)。
 
 ### 清单
 
@@ -225,6 +257,9 @@ DSH 兼容性写在 `package.json` 的 `engines.dsh`，安装时由 DSH 强制�
 - Host 在每次装配时重新生成注入块：开着的形态连同语法与回退一起列出，关掉的不再出现，模型也就不会以为还能用。
 - Client 在开关关闭时隐藏渲染器，fence 退回普通代码块（或文档写明的回退）。
 - 默认全部开启。
+
+同一页还有全局「**脑图布局**」设置：*单侧向右*（默认）或 *双侧平衡*。它立即生效，保存在
+客户端 `localStorage`，fence 内没有覆盖参数。
 
 ## 实现
 
