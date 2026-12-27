@@ -174,7 +174,7 @@ caption 可选，渲染为 `BEFORE — caption` / `AFTER — caption`。
 
 ## 安装
 
-**环境要求** —— DeepSeek Harness `0.3.x`（`engines.dsh` 声明为 `>=0.3.0-rc.1 <0.4.0`），Node.js 20 或更新。
+**环境要求** —— DeepSeek Harness `0.3.x` / `0.4.x`（`engines.dsh` 声明为 `>=0.3.0-rc.1 <0.4.0-0 || >=0.3.1-rc.1 <0.4.0-0 || >=0.4.0-rc.1 <0.5.0-0`），Node.js 20 或更新。
 
 三种常规安装方式，按推荐顺序：
 
@@ -251,7 +251,7 @@ dsh plugin --profile <profile> remove dsh-presentation-modes
 
 每次发布 = `main` 上一个 commit（同一次改 `package.json` 版本与 `CHANGELOG.md`）+ 同版本 `vX.Y.Z` tag，tag 对应的 GitHub Release 写完整 commit SHA。安装 spec 钉的是版本，用户只有改 spec 里的 tag 才会升级。
 
-DSH 兼容性写在 `package.json` 的 `engines.dsh`，安装时由 DSH 强制校验。当前范围 `>=0.3.0-rc.1 <0.4.0-0 || >=0.3.1-rc.1 <0.4.0-0`：`0.3.x` 正式版全部接受，`0.3.0` 与 `0.3.1` 两条预发行线接受，`0.4.0` 及以后拒绝，直到某个版本放宽。npm semver 的预发行匹配按 `major.minor.patch` 精确比对，所以 DSH 每开一条新的 `0.3.x` 预发行线，就要补一个 `>=0.3.x-rc.1` 子句。
+DSH 兼容性写在 `package.json` 的 `engines.dsh`，安装时由 DSH 强制校验。当前范围 `>=0.3.0-rc.1 <0.4.0-0 || >=0.3.1-rc.1 <0.4.0-0 || >=0.4.0-rc.1 <0.5.0-0`：`0.3.x` 正式版全部接受，`0.3.0` 与 `0.3.1` 两条预发行线接受，`0.4.0` 从 `rc.1` 起与后续 `0.4.x` 正式版接受，`0.5.0` 及以后拒绝，直到某个版本放宽。npm semver 的预发行匹配按 `major.minor.patch` 精确比对，所以每条预发行线都要有自己的子句（`0.4.x` 线从 `>=0.4.0-rc.1` 开始）。
 
 ## 开关
 
@@ -284,7 +284,7 @@ Client 半 lib/client.js  → fence → 组件、配置页
 
 ## 环境要求
 
-- DeepSeek Harness `0.3.x`（`>=0.3.0-rc.1 <0.4.0`，`engines.dsh` 声明）
+- DeepSeek Harness `0.3.x` / `0.4.x`（`>=0.3.0-rc.1 <0.4.0-0 || >=0.3.1-rc.1 <0.4.0-0 || >=0.4.0-rc.1 <0.5.0-0`，`engines.dsh` 声明）
 - Node.js 20 或更新
 
 ## 许可

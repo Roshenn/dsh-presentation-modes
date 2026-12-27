@@ -196,7 +196,7 @@ than 1px. Captions are optional and render as `BEFORE — caption` / `AFTER — 
 
 ## Install
 
-**Requirements** — DeepSeek Harness on the `0.3.x` line (declared in `engines.dsh` as `>=0.3.0-rc.1 <0.4.0`), Node.js 20 or newer.
+**Requirements** — DeepSeek Harness on the `0.3.x` or `0.4.x` line (declared in `engines.dsh` as `>=0.3.0-rc.1 <0.4.0-0 || >=0.3.1-rc.1 <0.4.0-0 || >=0.4.0-rc.1 <0.5.0-0`), Node.js 20 or newer.
 
 Three routine install paths, most routine first:
 
@@ -277,7 +277,7 @@ Releases follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html) with 
 
 One release is one commit on `main` that bumps `package.json` and adds a `CHANGELOG.md` entry, plus a matching `vX.Y.Z` tag. The GitHub release for that tag names the full commit SHA. An install spec pins a version, so a user upgrades only by changing the tag in that spec.
 
-DSH compatibility is declared in `package.json` → `engines.dsh` and enforced by DSH at install time. The current range is `>=0.3.0-rc.1 <0.4.0-0 || >=0.3.1-rc.1 <0.4.0-0`: every `0.3.x` release and the `0.3.0` / `0.3.1` prerelease lines are accepted, and `0.4.0` and later are refused until a release widens the range. npm semver matches a prerelease only against a comparator with the same `major.minor.patch`, so each new `0.3.x` prerelease line needs its own `>=0.3.x-rc.1` term.
+DSH compatibility is declared in `package.json` → `engines.dsh` and enforced by DSH at install time. The current range is `>=0.3.0-rc.1 <0.4.0-0 || >=0.3.1-rc.1 <0.4.0-0 || >=0.4.0-rc.1 <0.5.0-0`: every `0.3.x` stable release and the `0.3.0` / `0.3.1` prerelease lines are accepted, as are the `0.4.0` line from `rc.1` onward and later `0.4.x` stable releases. `0.5.0` and later are refused until a release widens the range. npm semver matches a prerelease only against a comparator with the same `major.minor.patch`, so each prerelease line needs its own term (`0.4.x` starts with `>=0.4.0-rc.1`).
 
 ## Toggles
 
@@ -311,7 +311,7 @@ Client half lib/client.js  → fence → component, config page
 
 ## Requirements
 
-- DeepSeek Harness on the `0.3.x` line (`>=0.3.0-rc.1 <0.4.0`, declared in `engines.dsh`)
+- DeepSeek Harness on the `0.3.x` or `0.4.x` line (`>=0.3.0-rc.1 <0.4.0-0 || >=0.3.1-rc.1 <0.4.0-0 || >=0.4.0-rc.1 <0.5.0-0`, declared in `engines.dsh`)
 - Node.js 20 or newer
 
 ## License

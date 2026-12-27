@@ -4,6 +4,15 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.13.1] - 2026-12-27
+
+### Changed
+
+- Declare compatibility with DSH 0.4.0: `engines.dsh` now also accepts
+  `>=0.4.0-rc.1 <0.5.0-0` alongside the existing `0.3.x` ranges, and the READMEs
+  name the `0.4.x` line as supported. No runtime or fence behavior changed;
+  `npm test` (49 tests) passes.
+
 ## [0.13.0] - 2026-12-21
 
 ### Changed
